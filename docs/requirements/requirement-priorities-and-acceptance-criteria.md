@@ -2,7 +2,7 @@
 
 **Project:** Amateur Tennis Community Platform  
 **Task:** ATC-12 - Define Requirement Priorities and Acceptance Criteria  
-**Status:** Draft v0.2 for team and supervisor review — 23 October 2026  
+**Status:** v0.3 — reviewed for Capstone PA1, December 2026; the Must requirements form the agreed MVP (see `docs/proposal/project-proposal.md` §7 and §12)  
 **Coverage:** FR-01–FR-44 and NFR-01–NFR-22
 
 ## Purpose and source of truth

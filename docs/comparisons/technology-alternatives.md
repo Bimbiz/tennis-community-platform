@@ -12,7 +12,7 @@ These needs come from the project scope and our requirements:
 - **Two developers working in parallel.** Timur builds the mobile app and Arlan builds the backend, so we need a clear API contract between them. We already plan to use REST with JSON and an OpenAPI description.
 - **Server-side ratings.** Ratings are calculated on the server from confirmed match results. A result has to be submitted by one player and confirmed by the other before it counts, and nobody should be able to change a rating directly.
 - **Connected data.** Tournaments, singles and doubles formats, individual and team registrations, automatically formed doubles pairs, schedules, matches, results, rating history and statistics are all linked to each other.
-- **Two kinds of rating.** An internal rating, Elo or Glicko-2, and a simpler NTRP-style level shown to players. The rating should handle new players and players returning after a break, which came up in our interviews.
+- **Two kinds of rating.** An internal rating (Elo or Glicko-2 were the candidates; Glicko-2 was selected), and a simpler NTRP-style level shown to players. The rating should handle new players and players returning after a break, which came up in our interviews.
 - **Limited time.** We have to deliver a working, testable system within the diploma timeline, which makes development speed and maintainability important.
 
 ## 1. Mobile framework

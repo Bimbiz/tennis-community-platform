@@ -2,7 +2,7 @@
 
 **Project:** Amateur Tennis Community Platform  
 **Task:** ATC-10 — Define Functional Requirements  
-**Status:** Draft v0.2 — updated after the minor fixes before supervisor's review of 23 October 2026  
+**Status:** v0.3 — reviewed for Capstone PA1, December 2026 (content unchanged since v0.2 of 23 October 2026)  
 **Scope:** Additional requirements, FR-16–FR-44
 
 ## Purpose and numbering
