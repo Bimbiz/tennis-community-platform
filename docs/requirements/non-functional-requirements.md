@@ -1,7 +1,7 @@
 # Non-Functional Requirements
 
 **Project:** Amateur Tennis Community Platform  
-**Document status:** Draft v0.2 — updated after the minor fixes before supervisor's review of 23 October 2026 (NFR-09 raised to Must; NFR-19–NFR-22 added)  
+**Document status:** v0.3 — reviewed for Capstone PA1, December 2026 (v0.2 of 23 October 2026: NFR-09 raised to Must; NFR-19–NFR-22 added)  
 **Related task:** ATC-11  
 **Scope:** Initial mobile application and backend release
 

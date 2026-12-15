@@ -19,7 +19,7 @@ Inside each milestone we work in two-week sprints in YouTrack. At the end of eac
 
 ## 1. Research and planning — first pre-defense
 
-**Period:** September – end of October 2026. **Status:** almost finished.
+**Period:** September – end of October 2026. **Status:** completed; presented at the first pre-defence on 24 October 2026 and extended for Capstone PA1 in December 2026 (charter, success criteria, research question, AI use statement).
 
 The goal of this milestone is to understand the problem, decide what we are going to build and plan the work. This is what we show at the first pre-defense.
 

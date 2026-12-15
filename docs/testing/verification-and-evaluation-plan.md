@@ -2,7 +2,7 @@
 
 **Project:** Amateur Tennis Community Platform  
 **Task:** ATC-17  
-**Status:** Draft v0.2 - plan only; no evaluation results collected. Updated after the minor fixes before supervisor's review of 23 October 2026.
+**Status:** v0.3 — reviewed for Capstone PA1, December 2026 — plan only; no evaluation results collected. Success criteria derived from this plan are in `docs/proposal/project-proposal.md` §12.
 
 ## 1. Purpose and source documents
 
@@ -115,4 +115,4 @@ The later evaluation report should distinguish: requirements **passed**, **faile
 | Evaluation | Execute functional, NFR, usability and rating comparisons under recorded conditions. | Joint | Logs, measurements and anonymized observations. |
 | Final report | State fulfilled requirements, results, limitations and deviations. | Joint | Final evaluation chapter. |
 
-**October 24 pre-defence:** only this plan and other required analysis materials are expected; the table above describes later work, not existing results.
+**PA1 (December 2026):** only this plan and the analysis materials are expected; the table above describes later work, not existing results.
