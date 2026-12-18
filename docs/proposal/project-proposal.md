@@ -120,7 +120,7 @@ Each criterion can be checked at the end of the course. Thresholds are taken fro
 | SC-2 | Swiss-style rounds for test tournaments of 7, 8, 9 and 12 participants contain only eligible players, no repeated pairings and correct byes. | Automated tests | FR-25 |
 | SC-3 | A confirmed or organizer-resolved result changes ratings exactly once; pending, voided and replayed confirmations change nothing; a failed operation leaves no partial rating update. | Automated unit and integration tests, including Glickman's Glicko-2 example | FR-02, FR-03, FR-29, FR-30, NFR-13 |
 | SC-4 | Automatic doubles formation keeps confirmed premade teams, places each player in at most one team and reports any unpaired remainder. | Automated tests with odd/even and premade-team scenarios | FR-23, FR-24 |
-| SC-5 | Glicko-2 and Elo are evaluated against the self-assessment baseline on the same held-out matches, with winner accuracy, Brier score, log loss and calibration reported. | Evaluation report with data source and parameters | §13 below |
+| SC-5 | Glicko-2 and Elo are evaluated against the self-assessment baseline on the same held-out matches, with winner accuracy, Brier score, log loss and calibration reported. | Evaluation report with data source and parameters | section 13 below |
 | SC-6 | In a moderated test with at least 5 participants, at least 4 complete registration with self-assessment, finding a tournament and locating their next match without help. | Usability test log | NFR-10, NFR-11 |
 | SC-7 | With 30 concurrent simulated users for 10 minutes, at least 95% of read requests finish within 1.5 s and at least 95% of write operations within 3 s. | Load-test report with environment description | NFR-01, NFR-02 |
 | SC-8 | Authorization, token-revocation and secret-handling checks pass; no secrets are committed to the repository. | Automated security tests and repository review | NFR-04, NFR-05, NFR-19, NFR-20 |
@@ -129,7 +129,7 @@ Each criterion can be checked at the end of the course. Thresholds are taken fro
 
 ## 13. Research Question, Baseline and Metrics
 
-**Research question.** Do Elo and Glicko-2 estimate amateur tennis players' competitive level more accurately than the players' initial self-assessed levels? (From the research gap in the critical literature review, §VII.)
+**Research question.** Do Elo and Glicko-2 estimate amateur tennis players' competitive level more accurately than the players' initial self-assessed levels? (From the research gap in the critical literature review, section VII.)
 
 **Baselines.**
 
