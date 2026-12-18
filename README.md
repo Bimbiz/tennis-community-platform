@@ -88,8 +88,8 @@ Next: interviews with tournament organizers, database and API design, then core 
 | Literature review | [`docs/literature-review/CriticalLiteratureReview.pdf`](docs/literature-review/CriticalLiteratureReview.pdf), [`docs/literature-review/literature-analysis-table.xlsx`](docs/literature-review/literature-analysis-table.xlsx) |
 | Existing system comparison | [`docs/comparisons/existing-systems-comparison.md`](docs/comparisons/existing-systems-comparison.md) |
 | Technology comparison | [`docs/comparisons/technology-alternatives.md`](docs/comparisons/technology-alternatives.md) |
-| Scope and success criteria | [`docs/proposal/project-proposal.md`](docs/proposal/project-proposal.md) §7 and §12, [`docs/requirements/requirement-priorities-and-acceptance-criteria.md`](docs/requirements/requirement-priorities-and-acceptance-criteria.md) |
-| Research question, baseline, metrics | [`docs/proposal/project-proposal.md`](docs/proposal/project-proposal.md) §13, [`docs/testing/verification-and-evaluation-plan.md`](docs/testing/verification-and-evaluation-plan.md) |
+| Scope and success criteria | [`docs/proposal/project-proposal.md`](docs/proposal/project-proposal.md) section 7 and 12, [`docs/requirements/requirement-priorities-and-acceptance-criteria.md`](docs/requirements/requirement-priorities-and-acceptance-criteria.md) |
+| Research question, baseline, metrics | [`docs/proposal/project-proposal.md`](docs/proposal/project-proposal.md) section 13, [`docs/testing/verification-and-evaluation-plan.md`](docs/testing/verification-and-evaluation-plan.md) |
 | Task board | YouTrack project (link below) |
 | AI use | [`docs/ai-use-statement.md`](docs/ai-use-statement.md), [`docs/ai-log.md`](docs/ai-log.md) |
 
