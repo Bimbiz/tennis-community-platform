@@ -35,12 +35,12 @@ The planned system includes:
 
 - User registration, authentication, and player profiles
 - Tournament creation and management
-- Singles and Doubles tournament formats
+- Singles and Doubles participation formats, Swiss-style system as the first competition system
 - Individual and premade-team registration
 - Automatic doubles partner formation
 - Tournament scheduling and match management
 - Match result submission and confirmation
-- Internal player rating based on Elo or Glicko-2
+- Internal player rating based on Glicko-2 (Elo as baseline)
 - NTRP-inspired displayed player levels
 - Player statistics and match history
 
@@ -55,21 +55,43 @@ Detailed scope and requirements are maintained in the project documentation.
 | Mobile Application | Flutter, Dart |
 | Backend | Python, FastAPI |
 | Architecture | Modular Monolith |
-| Database | PostgreSQL (under evaluation) |
+| Database | PostgreSQL (selected) |
 | API | REST, JSON, OpenAPI |
-| Local Storage | Drift / SQLite (under evaluation) |
-| Rating Algorithm | Elo / Glicko-2 (under evaluation) |
+| Local Storage | Drift / SQLite for the optional offline cache; tokens in platform secure storage (selected) |
+| Rating Algorithm | Glicko-2 (selected), Elo as fallback and comparison baseline |
 | UI/UX Prototyping | Figma |
 | Version Control | Git, GitHub |
 | Project Management | YouTrack |
 
 ## Project Status
 
-**Current Stage:** Research, requirements analysis, architecture design, and project planning.
+**Current stage:** Capstone Project, PA1 (Problem Definition and Related Work). Submitted version: Git tag `pa1`.
 
-The project is currently in the pre-development stage. The initial focus is on defining requirements, evaluating technologies, preparing architectural diagrams, and designing a mobile application prototype.
+Completed:
 
-A complete application implementation is not required for the first pre-defence.
+- Project charter, proposal and scope with measurable success criteria and the research question, baseline and metrics
+- Three user interviews and an interview findings → requirements analysis
+- Critical literature review (21 scientific sources) and literature analysis table
+- Comparison of five existing systems on eight criteria and of six technology decisions
+- Functional and non-functional requirements with MoSCoW priorities and acceptance criteria
+- System context, use case and component diagrams; Figma prototype of key screens
+- Verification and evaluation plan, milestone plan and risk register
+
+Next: interviews with tournament organizers, database and API design, then core implementation (see `docs/project-management/project-milestones.md`).
+
+## PA1 Deliverables
+
+| PA1 report section | Repository evidence |
+|---|---|
+| Project proposal | [`docs/proposal/project-proposal.md`](docs/proposal/project-proposal.md), [`docs/proposal/project-charter.md`](docs/proposal/project-charter.md) |
+| Evidence of relevance | [`docs/requirements/tennis-interviews.md`](docs/requirements/tennis-interviews.md), [`docs/requirements/interview-findings-requirements.md`](docs/requirements/interview-findings-requirements.md) |
+| Literature review | [`docs/literature-review/CriticalLiteratureReview.pdf`](docs/literature-review/CriticalLiteratureReview.pdf), [`docs/literature-review/literature-analysis-table.xlsx`](docs/literature-review/literature-analysis-table.xlsx) |
+| Existing system comparison | [`docs/comparisons/existing-systems-comparison.md`](docs/comparisons/existing-systems-comparison.md) |
+| Technology comparison | [`docs/comparisons/technology-alternatives.md`](docs/comparisons/technology-alternatives.md) |
+| Scope and success criteria | [`docs/proposal/project-proposal.md`](docs/proposal/project-proposal.md) §7 and §12, [`docs/requirements/requirement-priorities-and-acceptance-criteria.md`](docs/requirements/requirement-priorities-and-acceptance-criteria.md) |
+| Research question, baseline, metrics | [`docs/proposal/project-proposal.md`](docs/proposal/project-proposal.md) §13, [`docs/testing/verification-and-evaluation-plan.md`](docs/testing/verification-and-evaluation-plan.md) |
+| Task board | YouTrack project (link below) |
+| AI use | [`docs/ai-use-statement.md`](docs/ai-use-statement.md), [`docs/ai-log.md`](docs/ai-log.md) |
 
 ## Repository Structure
 
