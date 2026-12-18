@@ -26,7 +26,7 @@ Amateur tennis players in our target community find tournaments, partners and op
 
 **Aim.** Design, implement and evaluate a cross-platform system that supports amateur tennis tournament management, rating-informed opponent and partner matching, and automatic rating updates from confirmed match results.
 
-**Objectives** (from `project-proposal.md`, §5):
+**Objectives** (from `project-proposal.md`, section 5):
 
 1. Investigate user needs and existing solutions (interviews, literature review, system comparison).
 2. Specify and design the system (verifiable FR/NFR, architecture, data model, API contract, mobile flows).
@@ -49,15 +49,15 @@ Amateur tennis players in our target community find tournaments, partners and op
 
 ## 5. Success criteria
 
-The criteria are listed in `project-proposal.md`, §12, with the requirement each one is checked against. In short: an 8-player Swiss tournament runs end to end in the app; Swiss pairing, doubles formation and rating-integrity tests pass; Glicko-2 and Elo are evaluated against the self-assessment baseline with the planned metrics; at least 4 of 5 usability participants complete the core tasks unaided; performance and security NFR checks pass; every Must requirement has a recorded test result.
+The criteria are listed in `project-proposal.md`, section 12, with the requirement each one is checked against. In short: an 8-player Swiss tournament runs end to end in the app; Swiss pairing, doubles formation and rating-integrity tests pass; Glicko-2 and Elo are evaluated against the self-assessment baseline with the planned metrics; at least 4 of 5 usability participants complete the core tasks unaided; performance and security NFR checks pass; every Must requirement has a recorded test result.
 
 ## 6. Prior-work snapshot
 
 | Area | What already exists | What we take from it |
 |---|---|---|
-| Rating systems | Elo, Glicko/Glicko-2, UTR, WTN; tennis studies evaluate ratings by match-outcome prediction [lit. review §II–III] | Use Glicko-2 for uncertainty and inactivity; evaluate with held-out prediction metrics |
+| Rating systems | Elo, Glicko/Glicko-2, UTR, WTN; tennis studies evaluate ratings by match-outcome prediction [lit. review section II–III] | Use Glicko-2 for uncertainty and inactivity; evaluate with held-out prediction metrics |
 | Existing products | UTR Sports, Playtomic, Global Tennis Network, ITF WTN, Tennis League TS (`docs/comparisons/existing-systems-comparison.md`) | Calculated levels are the norm; none found combining rating, partner search and simple tournament tools for local communities in Kazakhstan |
-| Tournament design | Operational-research work on format, seeding, draw and scheduling [lit. review §V] | Start with one rule-based format (Swiss-style); no general scheduling optimiser |
+| Tournament design | Operational-research work on format, seeding, draw and scheduling [lit. review section V] | Start with one rule-based format (Swiss-style); no general scheduling optimiser |
 | Team's own work | RMT course project: simulation comparing NTRP, Elo and Glicko-2 | Basis for the rating evaluation plan |
 
 ## 7. Individual responsibilities
