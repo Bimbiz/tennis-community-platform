@@ -5,7 +5,7 @@
 **Educational program:** Software Engineering  
 **Team:** Timur Bizinskiy (SE-2412) — Mobile Development; Arlan Tulegenov (SE-2429) — Backend Development  
 **Academic supervisor:** Zhibek Sarsenova, Senior Lecturer  
-**Document status:** Draft v0.2 — updated after the minor fixes before supervisor's review of 23 October 2026; pending supervisor review  
+**Document status:** v0.3 — updated for Capstone PA1 (December 2026): added success criteria (§12) and research question, baseline and metrics (§13); supervisor's review of the first pre-defence is in `docs/requirements/Supervisor's review.md`  
 
 ## 1. Project Overview
 
@@ -108,4 +108,45 @@ The project combines multiple interacting engineering problems: authorization ac
 
 The team will validate assumptions with potential users and the supervisor. A baseline implementation will be assessed through functional acceptance tests, integration checks, selected usability scenarios, and rating/matchmaking metrics defined in the Verification and Evaluation Plan. After the joint scope review, the team selected the Swiss-style system as the first competition system, PostgreSQL as the database and Glicko-2 as the rating algorithm; the implementation milestones are described in `docs/project-management/project-milestones.md`. Rating parameters, the Flutter state-management library, the backend ORM and hosting remain to be decided in milestones 2 and 4.
 
-**Pre-defence note:** The October 24 milestone requires project analysis, architecture, prototype materials, documentation, and development planning; a complete application is not required at that stage.
+**PA1 note:** PA1 (Capstone, December 2026) assesses problem definition, evidence, related work, scope and success criteria; a working application is not required at this stage. The first pre-defence took place on 24 October 2026; the supervisor's review is in `docs/requirements/Supervisor's review.md`.
+
+## 12. Success Criteria
+
+Each criterion can be checked at the end of the course. Thresholds are taken from the existing requirements and the Verification and Evaluation Plan (`docs/testing/verification-and-evaluation-plan.md`); none of them is reported as achieved yet.
+
+| ID | Success criterion | How it is verified | Linked requirements |
+|---|---|---|---|
+| SC-1 | A Swiss-style tournament with 8 players can be created, joined, played through all rounds, have its results submitted and confirmed, and show final standings, entirely from the mobile app with the real backend. | Scripted end-to-end demonstration, recorded | FR-19–FR-22, FR-25–FR-28, FR-31 |
+| SC-2 | Swiss-style rounds for test tournaments of 7, 8, 9 and 12 participants contain only eligible players, no repeated pairings and correct byes. | Automated tests | FR-25 |
+| SC-3 | A confirmed or organizer-resolved result changes ratings exactly once; pending, voided and replayed confirmations change nothing; a failed operation leaves no partial rating update. | Automated unit and integration tests, including Glickman's Glicko-2 example | FR-02, FR-03, FR-29, FR-30, NFR-13 |
+| SC-4 | Automatic doubles formation keeps confirmed premade teams, places each player in at most one team and reports any unpaired remainder. | Automated tests with odd/even and premade-team scenarios | FR-23, FR-24 |
+| SC-5 | Glicko-2 and Elo are evaluated against the self-assessment baseline on the same held-out matches, with winner accuracy, Brier score, log loss and calibration reported. | Evaluation report with data source and parameters | §13 below |
+| SC-6 | In a moderated test with at least 5 participants, at least 4 complete registration with self-assessment, finding a tournament and locating their next match without help. | Usability test log | NFR-10, NFR-11 |
+| SC-7 | With 30 concurrent simulated users for 10 minutes, at least 95% of read requests finish within 1.5 s and at least 95% of write operations within 3 s. | Load-test report with environment description | NFR-01, NFR-02 |
+| SC-8 | Authorization, token-revocation and secret-handling checks pass; no secrets are committed to the repository. | Automated security tests and repository review | NFR-04, NFR-05, NFR-19, NFR-20 |
+| SC-9 | Every Must requirement has a recorded result (passed, failed, not run or deferred) and all Must requirements in the MVP are passed. | Traceability table in the evaluation report | All Must FR/NFR |
+| SC-10 | Both team members can set up and run the backend, the app and the tests from the README on a clean environment. | Setup check by each member | NFR-16, NFR-17 |
+
+## 13. Research Question, Baseline and Metrics
+
+**Research question.** Do Elo and Glicko-2 estimate amateur tennis players' competitive level more accurately than the players' initial self-assessed levels? (From the research gap in the critical literature review, §VII.)
+
+**Baselines.**
+
+- *Primary baseline:* the player's self-assessed starting level from onboarding, held constant and converted to a win probability with a mapping fitted only on training data.
+- *Algorithmic baseline:* plain Elo with a K-factor fixed before the final evaluation; Glicko-2 is the selected method.
+- *Optional baseline:* an organizer or coach estimate collected before the matches, only if it is actually collected.
+
+**Metrics** (computed on a later, held-out chronological window; each match is predicted before its result is applied):
+
+| Metric | What it shows |
+|---|---|
+| Winner prediction accuracy | Share of matches where the higher-rated player won |
+| Brier score | Mean squared error of the predicted win probability (lower is better) |
+| Log loss | Penalises confident wrong predictions (lower is better) |
+| Calibration by probability bins | Whether predicted probabilities match observed win rates |
+| Cold-start and inactivity subsets | Whether each method works for new players and players returning after a break |
+| Matching balance | Distribution of deviation from a 50% predicted win chance for suggested pairings |
+
+**Data.** Consented, anonymised match results from the pilot tournament(s) and, for algorithm checks only, simulated matches. Simulated data verifies the implementation but is not used to claim real-world superiority. If the real dataset is too small, results are reported descriptively without claiming that one method is better.
+
