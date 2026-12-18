@@ -5,7 +5,7 @@
 **Educational program:** Software Engineering  
 **Team:** Timur Bizinskiy (SE-2412) — Mobile Development; Arlan Tulegenov (SE-2429) — Backend Development  
 **Academic supervisor:** Zhibek Sarsenova, Senior Lecturer  
-**Document status:** v0.3 — updated for Capstone PA1 (December 2026): added success criteria (§12) and research question, baseline and metrics (§13); supervisor's review of the first pre-defence is in `docs/requirements/Supervisor's review.md`  
+**Document status:** v0.3 — updated for Capstone PA1 (December 2026): added success criteria (section 12) and research question, baseline and metrics (section 13); supervisor's review of the first pre-defence is in `docs/requirements/Supervisor's review.md`  
 
 ## 1. Project Overview
 
