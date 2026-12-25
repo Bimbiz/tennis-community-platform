@@ -1,6 +1,62 @@
 # Component Diagram (draft)
 
-![Component Diagram](image-2.png)
+Editable source (Mermaid, rendered by GitHub). Updated in PA2: invitations and contact sharing (FR-45) added to the Matchmaking and Users and Auth modules.
+
+```mermaid
+flowchart LR
+    subgraph APP["Mobile application (Flutter)"]
+        PS["Player screens"]
+        OS["Organizer screens"]
+        ST["App state and logic"]
+        LC["Local cache<br/>Drift (optional)"]
+        PH["Push handler"]
+        AC["API client<br/>generated from OpenAPI"]
+        PS -- user actions --> ST
+        OS -- user actions --> ST
+        ST --> LC
+        PH -- refreshes data --> ST
+        ST -- calls backend --> AC
+    end
+
+    subgraph BE["Backend server (FastAPI, modular monolith)"]
+        API["REST API<br/>routers, validation, JWT auth"]
+        subgraph MOD["Domain modules"]
+            UA["Users and Auth<br/>accounts, sessions, contact sharing settings"]
+            TO["Tournaments"]
+            MM["Matchmaking<br/>search, invitations, Swiss pairing, doubles pairs"]
+            MR["Matches and Results<br/>confirmation, disputes, audit trail"]
+            RA["Rating<br/>Glicko-2, Elo baseline"]
+            NO["Notifications"]
+        end
+        DAL["Data access layer (ORM)"]
+        API -- routes requests --> UA
+        API --> TO
+        API --> MM
+        API --> MR
+        TO -- requests pairings --> MM
+        TO -- creates round matches --> MR
+        MM -- reads ratings --> RA
+        MM -- "contact after accepted invitation (FR-45)" --> UA
+        MR -- "confirmed result: update ratings once" --> RA
+        MR -- reminders, confirmation requests --> NO
+        MM -- invitation events --> NO
+        UA --> DAL
+        TO --> DAL
+        MM --> DAL
+        MR --> DAL
+        RA --> DAL
+    end
+
+    DB[("PostgreSQL")]
+    PUSH["Push notification service<br/>FCM / APNs"]
+    MAIL["Email service"]
+
+    AC -- "REST/JSON over HTTPS" --> API
+    DAL -- SQL --> DB
+    NO -- push requests --> PUSH
+    NO -- emails --> MAIL
+    PUSH -. delivers notifications .-> PH
+```
 
 The diagram shows the main software components of the Amateur Tennis Community Platform and how they talk to each other. It zooms in on the two parts from the system context diagram, the mobile application and the backend server, and shows what each of them is made of.
 
@@ -83,7 +139,7 @@ If the opponent taps "Dispute" instead, the result is marked as disputed and no 
 | Important external services are shown | Push Notification Service and Email Service, marked as planned |
 | Component interactions are labelled | Every arrow has a label (see the table above) |
 | Consistent with the selected technologies | Flutter, Drift, FastAPI modular monolith, PostgreSQL, Glicko-2 |
-| Editable source and readable export | Readable export: `image-2.png`. The editable source is not yet in the repository. |
+| Editable source and readable export | Editable source: the Mermaid block at the top of this file (added in PA2), rendered by GitHub. `image-2.png` is the earlier export from October 2026. |
 
 ## Still open
 
@@ -96,4 +152,4 @@ This is a draft. It will change once these decisions are made:
 
 ## Files
 
-- `image-2.png`: exported image of the component diagram. When the editable source is added, export the image again after each edit so the two stay in sync.
+- `image-2.png`: earlier exported image (October 2026), kept for history. The Mermaid block at the top of this file is the current, editable version.

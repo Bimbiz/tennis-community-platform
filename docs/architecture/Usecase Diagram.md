@@ -1,6 +1,71 @@
 # Use Case Diagram
 
-![Use Case Diagram](image-1.png)
+Editable source (Mermaid, rendered by GitHub; edit here or at https://mermaid.live). Updated in PA2: UC-23 added after the supervisor's feedback.
+
+```mermaid
+flowchart LR
+    Guest(["Guest"])
+    RU(["Registered user"])
+    Player(["Player"])
+    Org(["Tournament organizer"])
+    Player -. is a .-> RU
+    Org -. is a .-> RU
+
+    subgraph SYS["Amateur Tennis Community Platform"]
+        UC01(["UC-01 Register account"])
+        UC02(["UC-02 Log in"])
+        UC03(["UC-03 Manage profile and contact sharing"])
+        UC04(["UC-04 Browse tournaments"])
+        UC05(["UC-05 View schedules, draws and results"])
+        UC06(["UC-06 Find opponent or partner"])
+        UC23(["UC-23 Invite to play and share contact"])
+        UC07(["UC-07 Register for tournament"])
+        UC08(["UC-08 Register as a team with a partner"])
+        UC09(["UC-09 Submit match result"])
+        UC10(["UC-10 Confirm match result"])
+        UC11(["UC-11 Dispute match result"])
+        UC12(["UC-12 View rating and level"])
+        UC13(["UC-13 View statistics and match history"])
+        UC14(["UC-14 Match players by rating (system)"])
+        UC15(["UC-15 Update player ratings (system)"])
+        UC16(["UC-16 Create tournament"])
+        UC17(["UC-17 Manage registrations"])
+        UC18(["UC-18 Form doubles pairs automatically"])
+        UC19(["UC-19 Generate round pairings"])
+        UC20(["UC-20 Schedule matches"])
+        UC21(["UC-21 Resolve disputed result"])
+        UC22(["UC-22 Publish final standings"])
+    end
+
+    Guest --- UC01
+    RU --- UC02
+    RU --- UC03
+    RU --- UC04
+    RU --- UC05
+    Player --- UC06
+    Player --- UC23
+    Player --- UC07
+    Player --- UC09
+    Player --- UC10
+    Player --- UC12
+    Player --- UC13
+    Org --- UC16
+    Org --- UC17
+    Org --- UC18
+    Org --- UC19
+    Org --- UC20
+    Org --- UC21
+    Org --- UC22
+
+    UC06 -. include .-> UC14
+    UC23 -. extend .-> UC06
+    UC08 -. extend .-> UC07
+    UC11 -. extend .-> UC10
+    UC10 -. include .-> UC15
+    UC21 -. include .-> UC15
+    UC18 -. include .-> UC14
+    UC19 -. include .-> UC14
+```
 
 The diagram shows what people can do with the Amateur Tennis Community Platform. The rectangle is the system, the ovals inside it are use cases, and the stick figures outside are the actors.
 
@@ -24,7 +89,7 @@ The two use cases drawn with a white fill (UC-14 and UC-15, see the legend) are 
 | UC-03 | Manage profile | Registered User | | Edit name, area, contact details and self-assessed starting level; delete the account |
 | UC-04 | Browse tournaments | Registered User | | See upcoming and running tournaments |
 | UC-05 | View schedules, draws and results | Registered User | | See match times, draws and results of a tournament |
-| UC-06 | Find opponent or partner | Player | includes UC-14 | Get suggestions for players at a similar level |
+| UC-06 | Find opponent or partner | Player | includes UC-14 | Get suggestions for players at a similar level, send an invitation to play and, after it is accepted, see the contact method the other player shares (FR-45) |
 | UC-07 | Register for tournament | Player | | Sign up for a singles or doubles tournament; withdraw before registration closes |
 | UC-08 | Register as a team with a partner | Player | extends UC-07 | While signing up for a doubles tournament, invite a chosen partner. The team is registered only after the invited partner (also a Player) accepts. |
 | UC-09 | Submit match result | Player | | Enter the score of a tournament match the player played |
@@ -41,6 +106,7 @@ The two use cases drawn with a white fill (UC-14 and UC-15, see the legend) are 
 | UC-20 | Schedule matches | Organizer | | Assign times and courts to matches |
 | UC-21 | Resolve disputed result | Organizer | includes UC-15 | Decide the correct score, or void the match, when players disagree. A resolved score updates ratings once. Not available to an organizer who played in the match. |
 | UC-22 | Publish final standings | Organizer | | Finish the tournament and publish the final table |
+| UC-23 | Invite to play and share contact | Player | extends UC-06 | Send an invitation to a player found through search; after the invitation is accepted, both players see the contact method the other shares (FR-45) |
 
 ## Relationships
 
@@ -70,4 +136,4 @@ Every item in the project scope is covered by at least one use case.
 
 ## Files
 
-- `image-1.png`: exported image of the diagram. The editable source is not yet in the repository; when it is added, export the image again after each edit so the two stay in sync.
+- `image-1.png`: earlier exported image (October 2026), kept for history; the Mermaid block at the top of this file is the editable source and the current version.

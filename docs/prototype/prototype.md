@@ -47,7 +47,24 @@ The current screens were made before the minor fixes before supervisor's review 
 6. **Home:** add a "My next match" card with the opponent, time and court (FR-10, NFR-11).
 7. **Tournament Participants:** show rating status (Provisional) separately from registration status, and show teams for doubles tournaments.
 
-Screens still to be designed: opponent and partner search (FR-05), result submission (FR-27), team invitation and its acceptance (FR-23), organizer screens for creating a tournament, managing registrations, doubles pairs, round pairings and the schedule, final standings (FR-31), and account settings with the privacy notice and account deletion (FR-37).
+8. **Find Player:** the file `Find Player.png` is currently an identical copy of `Tournament Participants.png` (found during the PA2 review); the real search screen is specified below.
+
+## Screens to design for PA2 (supervisor feedback, 25 December 2026)
+
+The supervisor asked how a player contacts an opponent found through search, and that the prototype matches the requirements. The following screens implement the main scenario "find an opponent and agree on a match" (UC-06, FR-05 to FR-07, FR-45):
+
+| Screen | Content | Actions | Requirements |
+|---|---|---|---|
+| Find Player | Filters: level range (default: own level +/- 0.5), area, availability (weekdays, weekends, evenings), singles or doubles partner. Result list: name, NTRP-style level with "Provisional" if applicable, distance band (for example "2-5 km"), matches played | Open a player card | FR-05 to FR-07, NFR-22 |
+| Player card | Level and level history, matches played, wins and losses, distance band; no contact details | "Invite to play" | FR-01, FR-40, NFR-08 |
+| Invite to play | Proposed time window, singles or doubles, optional short message (up to 200 characters) | "Send invitation" | FR-45 |
+| Invitations | Tabs "Received" and "Sent"; each invitation shows the player, level, proposed time and status (pending, accepted, declined, expired) | Accept, Decline, Block | FR-45 |
+| Accepted invitation | The other player's chosen contact method (phone or Telegram username) with "Call" / "Open Telegram" buttons, and the agreed time window | Open the contact app | FR-45, NFR-08 |
+| Profile settings: contact sharing | Choose which contact is shown after an accepted invitation: phone, Telegram username or none | Save | FR-45, NFR-08 |
+
+Result confirmation and dispute screens (FR-27 to FR-29) follow pending updates 1 and 2 above.
+
+Other screens still to be designed: result submission (FR-27), team invitation and its acceptance (FR-23), organizer screens for creating a tournament, managing registrations, doubles pairs, round pairings and the schedule, final standings (FR-31), and account settings with the privacy notice and account deletion (FR-37).
 
 ## Status
 UI/UX prototype prepared for the first pre-defense.

@@ -3,7 +3,7 @@
 **Project:** Amateur Tennis Community Platform  
 **Task:** ATC-10 — Define Functional Requirements  
 **Status:** v0.3 — reviewed for Capstone PA1, December 2026 (content unchanged since v0.2 of 23 October 2026)  
-**Scope:** Additional requirements, FR-16–FR-44
+**Scope:** Additional requirements, FR-16 to FR-45
 
 ## Purpose and numbering
 
@@ -52,6 +52,14 @@ New IDs are only ever appended. FR-34–FR-44 were added during the minor fixes 
 | **FR-42** | The system shall record every change of a result's status (submitted, confirmed, disputed, resolved, void, corrected) and every rating change, with the account, time, and old and new values, and shall show this history to the tournament organizer and the players involved. | M | UC-10, UC-15, UC-21; FR-29; Risk 14 | After a result is submitted, disputed and resolved, its history shows all three steps with actor and time; each rating change is linked to the match that caused it. |
 | **FR-43** | The system may allow players to record a casual match played outside a tournament, confirmed by the opponent in the same way as a tournament match. Whether casual matches affect ratings shall be decided after the rating evaluation. | C | UC-09; F6; FR-03 | A casual match can be submitted and confirmed; until the team enables rating for casual matches, it appears in match history but does not change ratings. |
 | **FR-44** | The system shall let a user share a link to a published tournament through other apps, such as WhatsApp or Telegram. | C | UC-04; DD-04; F7 | Opening the shared link shows the tournament page, after sign-in if the user is not signed in. |
+
+## Requirement added after the supervisor's feedback (PA2, December 2026)
+
+The supervisor asked how a player contacts an opponent found through search. FR-45 closes this gap while keeping contact details private by default (NFR-08).
+
+| ID | Requirement | Priority | Source | Acceptance criterion |
+|---|---|---|---|---|
+| **FR-45** | The system shall let a player send an invitation to play to another player found through opponent or partner search, with a proposed time window and an optional short message. The invited player can accept or decline. Only after acceptance shall each of the two players see the contact method the other has chosen to share (for example a phone number or a Telegram username); before acceptance, and after a decline, no contact details are shown. An unanswered invitation expires after 7 days, and a player can block further invitations from another player. | M | UC-06; F6; supervisor feedback (25 December 2026) | After acceptance both players see each other's chosen contact method; before acceptance, after a decline or after expiry, the API returns no contact details for the other player; a blocked player cannot send new invitations. |
 
 ## Existing requirements retained without renumbering
 
