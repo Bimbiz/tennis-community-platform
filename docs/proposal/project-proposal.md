@@ -120,7 +120,7 @@ Each criterion can be checked at the end of the course. Thresholds are taken fro
 | SC-2 | Swiss-style rounds for test tournaments of 7, 8, 9 and 12 participants contain only eligible players, no repeated pairings and correct byes. | Automated tests | FR-25 |
 | SC-3 | A confirmed or organizer-resolved result changes ratings exactly once; pending, voided and replayed confirmations change nothing; a failed operation leaves no partial rating update. | Automated unit and integration tests, including Glickman's Glicko-2 example | FR-02, FR-03, FR-29, FR-30, NFR-13 |
 | SC-4 | Automatic doubles formation keeps confirmed premade teams, places each player in at most one team and reports any unpaired remainder. | Automated tests with odd/even and premade-team scenarios | FR-23, FR-24 |
-| SC-5 | Glicko-2 and Elo are evaluated against the self-assessment baseline on the same held-out matches, with winner accuracy, Brier score, log loss and calibration reported. | Evaluation report with data source and parameters | section 13 below |
+| SC-5 | Glicko-2 and Elo are evaluated against the static starting-level baseline (and UTR and WTN where available) on the same held-out archival matches, with winner accuracy, AUC, Brier score, log loss and calibration reported; the amateur pilot is reported descriptively. | Evaluation report with data source and parameters | section 13 below |
 | SC-6 | In a moderated test with at least 5 participants, at least 4 complete registration with self-assessment, finding a tournament and locating their next match without help. | Usability test log | NFR-10, NFR-11 |
 | SC-7 | With 30 concurrent simulated users for 10 minutes, at least 95% of read requests finish within 1.5 s and at least 95% of write operations within 3 s. | Load-test report with environment description | NFR-01, NFR-02 |
 | SC-8 | Authorization, token-revocation and secret-handling checks pass; no secrets are committed to the repository. | Automated security tests and repository review | NFR-04, NFR-05, NFR-19, NFR-20 |
@@ -131,22 +131,28 @@ Each criterion can be checked at the end of the course. Thresholds are taken fro
 
 **Research question.** Do Elo and Glicko-2 estimate amateur tennis players' competitive level more accurately than the players' initial self-assessed levels? (From the research gap in the critical literature review, section VII.)
 
+Revised in December 2026 after the supervisor's feedback: one pilot tournament gives too few matches to answer this question, so it is answered in two studies (details in `docs/testing/verification-and-evaluation-plan.md`, section 4):
+
+- **RQ1, archival study (main):** Do Elo and Glicko-2 predict match outcomes in lower-level competitive tennis more accurately than a static starting-level baseline, and how close do they come to UTR and WTN? Data: public chronological match archives (junior and collegiate results with UTR and WTN; lower-level professional results).
+- **RQ2, amateur pilot (exploratory):** In an amateur community, how do self-assessed levels compare with the levels that Elo and Glicko-2 assign after a few matches, and is the workflow feasible? Data: consented, anonymised pilot results; reported descriptively.
+
 **Baselines.**
 
-- *Primary baseline:* the player's self-assessed starting level from onboarding, held constant and converted to a win probability with a mapping fitted only on training data.
+- *Static starting level:* the first available level held constant (the self-assessed level in the pilot), converted to a win probability with a mapping fitted only on training data.
+- *Established ratings (archival study):* UTR and WTN values recorded before each match, where available.
 - *Algorithmic baseline:* plain Elo with a K-factor fixed before the final evaluation; Glicko-2 is the selected method.
-- *Optional baseline:* an organizer or coach estimate collected before the matches, only if it is actually collected.
+- *Optional:* an organizer or coach estimate collected before the pilot matches, only if it is actually collected.
 
 **Metrics** (computed on a later, held-out chronological window; each match is predicted before its result is applied):
 
 | Metric | What it shows |
 |---|---|
 | Winner prediction accuracy | Share of matches where the higher-rated player won |
+| AUC | Discrimination across all probability thresholds; used by published tennis rating studies, so results are comparable |
 | Brier score | Mean squared error of the predicted win probability (lower is better) |
 | Log loss | Penalises confident wrong predictions (lower is better) |
 | Calibration by probability bins | Whether predicted probabilities match observed win rates |
 | Cold-start and inactivity subsets | Whether each method works for new players and players returning after a break |
 | Matching balance | Distribution of deviation from a 50% predicted win chance for suggested pairings |
 
-**Data.** Consented, anonymised match results from the pilot tournament(s) and, for algorithm checks only, simulated matches. Simulated data verifies the implementation but is not used to claim real-world superiority. If the real dataset is too small, results are reported descriptively without claiming that one method is better.
-
+**Data.** Archival study: public match archives, used under their licences. Pilot: consented, anonymised match results from the app. Simulated data verifies the implementation but is not used to claim real-world superiority. Archival data are not amateur data, so results transfer to amateurs only partly; the pilot is reported descriptively without claiming that one method is better.

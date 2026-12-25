@@ -2,7 +2,7 @@
 
 **Project:** Amateur Tennis Community Platform  
 **Task:** ATC-17  
-**Status:** v0.3 — reviewed for Capstone PA1, December 2026 — plan only; no evaluation results collected. Success criteria derived from this plan are in `docs/proposal/project-proposal.md` §12.
+**Status:** v0.3 — reviewed for Capstone PA1, December 2026 — plan only; no evaluation results collected. Success criteria derived from this plan are in `docs/proposal/project-proposal.md` section 12.
 
 ## 1. Purpose and source documents
 
@@ -45,31 +45,51 @@ All numerical limits are existing **proposed NFR thresholds**, not achieved metr
 
 ## 4. Rating evaluation: self-assessment baseline, Elo and Glicko-2
 
-### 4.1 Approaches
+### 4.1 Study design (revised after the supervisor's feedback, December 2026)
 
-The central research question, taken from the critical literature review, is whether Elo and Glicko-2 estimate amateur players' competitive level more accurately than their initial self-assessed levels. The approaches compared are:
+One pilot tournament gives too few matches to answer the research question: an 8 to 12 player Swiss tournament produces about 15 to 30 matches, far too few for held-out prediction metrics. The evaluation is therefore split into two studies with different roles.
 
-1. **Player self-assessment — primary baseline:** use the initial self-reported level from onboarding, held constant. This is the baseline the research question refers to.
-2. **Organizer-assigned starting level — optional additional baseline:** an organizer or coach estimates each player's ability *before* test matches, and the value is held fixed. This is a **research baseline** only, not a requirement that organizers assign levels in the app, and it is reported separately from self-assessment.
-3. **Elo:** dynamic ratings updated only using eligible earlier confirmed matches; the K-factor and initialization rules are specified before final evaluation. Elo is implemented in milestone 4 behind the same interface as Glicko-2.
-4. **Glicko-2:** dynamic rating, rating deviation and volatility. The planned approach processes each confirmed match as its own rating period and increases the rating deviation with the time since a player's last match; this, together with inactivity handling, initialization and tuning, is declared before final evaluation.
+| | Study A: archival evaluation (main) | Study B: amateur pilot (exploratory) |
+|---|---|---|
+| Question | RQ1: Do Elo and Glicko-2 predict match outcomes in lower-level competitive tennis more accurately than a static starting-level baseline, and how close do they come to established ratings (UTR, WTN)? | RQ2: In an amateur community, how do players' self-assessed levels compare with the levels Elo and Glicko-2 assign after a small number of matches, and is the rating workflow feasible? |
+| Data | Public match archives, sorted chronologically (see 4.2) | Consented, anonymised results from the pilot tournament(s) in the app |
+| Size | Thousands of matches | About 15 to 60 matches |
+| Analysis | Held-out metrics with confidence intervals (4.3) | Descriptive only: agreement between self-assessed and calculated levels, cases of large disagreement, user feedback on the displayed level |
+| Claims allowed | Which method predicts better on this archive | No claim that one method is better; findings guide tuning and future work |
 
-If organizer assessments are **not available**, do not invent them: mark this baseline *unavailable*, obtain them prospectively if possible, and report the remaining comparisons without it.
+The original research question (do Elo and Glicko-2 estimate amateur players' level more accurately than their self-assessed levels?) is kept as the long-term question. Within the project it is answered in two steps: Study A tests the algorithms on enough data, Study B checks them on amateurs as a pilot. Limitation: Study A data come from junior, collegiate and lower-level professional players, not amateurs, so its results transfer to the target users only partly.
 
-### 4.2 Data and fair comparison
+### 4.2 Approaches and data
 
-- Prefer consented, anonymized chronological amateur match data with player IDs, date/order, result, Singles/Doubles designation and **pre-match** self-assessed (and, where available, organizer) levels. Synthetic data may verify algorithms but **cannot demonstrate real-world predictive advantage**.
-- Sort matches chronologically; for each match, predict first, then apply its outcome to dynamic ratings. No model may use results from future matches to initialize or tune itself.
-- Use a chronological training/validation window for tuning and calibration and a later held-out test window for reporting. Compare all methods on **the same eligible test matches**.
-- For categorical self-assessed or organizer levels, derive win-probability predictions using a documented conversion calibrated only on training data. Do not treat NTRP-inspired levels as official NTRP.
-- Evaluate Singles primarily. Doubles should be evaluated separately after team-strength aggregation and rating updates are formally specified.
-- Record match counts, exclusions, new/inactive-player definitions, data permission, model parameters and uncertainty; distinguish unavailable baselines from weak results.
+**Approaches compared**
+
+1. **Static starting-level baseline.** Study A: each player's first available level (first rating in the archive, or a constant prior for new players) held fixed. Study B: the self-assessed level from onboarding, held fixed. This is the baseline the research question refers to.
+2. **Established ratings (Study A only).** UTR and WTN values recorded before each match, where the dataset contains them. They are an external reference, not a method we implement.
+3. **Elo.** Updated only from earlier matches; K-factor and initialisation fixed on the training window before the test.
+4. **Glicko-2.** Rating, rating deviation and volatility; each match processed as its own rating period, with the deviation increased by the time since a player's last match; parameters fixed on the training window.
+5. **Organizer-assigned level (Study B, optional).** Only if collected before the matches; otherwise marked unavailable.
+
+**Candidate archives for Study A** (licence and terms checked before use, and recorded in the evaluation report):
+
+| Archive | Content | Why useful | Limitation |
+|---|---|---|---|
+| Junior and Collegiate Tennis Ratings and Results (Pifer, Mendeley Data, 2025, doi: 10.17632/zg99bnvk3c.2) | Junior and collegiate match results with UTR and WTN ratings before each match | Lets us compare our methods directly with UTR and WTN, the same setting as sources [8] and [10] | Not amateurs; ratings, not full histories |
+| Jeff Sackmann tennis_atp and tennis_wta (GitHub, CC BY-NC-SA 4.0) | Decades of results, including ITF futures and lower-level main draws | Long chronological histories for many players, suitable for testing inactivity and cold start | Professional level; non-commercial licence (acceptable for the thesis) |
+
+**Fair comparison rules (both studies)**
+
+- Sort matches chronologically; for each match, predict first, then update the ratings. No method uses future results.
+- Tune on a training window, check on a validation window, report on a later held-out test window; all methods are compared on the same test matches.
+- Convert categorical levels to win probabilities with a mapping fitted only on training data. NTRP-inspired levels are not official NTRP.
+- Evaluate singles first; doubles only after the team-rating method is specified.
+- Record match counts, exclusions, parameters, licences and data permissions.
 
 ### 4.3 Outcome metrics
 
 | Metric | How measured | Interpretation |
 |---|---|---|
 | Winner prediction accuracy | Correct predicted winners / evaluated matches, with a predeclared tie rule. | Intuitive, but sensitive to class balance. |
+| AUC (area under the ROC curve) | Ranks matches by predicted win probability of a randomly chosen player and measures discrimination across all thresholds. | Allows comparison with published tennis rating studies, which report AUC (for example source [8]); not the same as winner accuracy. |
 | Brier score | Mean squared difference between predicted win probability and actual binary result. | Probability error; lower is better. |
 | Log loss | Mean negative log likelihood of the actual outcomes; probabilities clipped to a declared epsilon. | Penalizes confident incorrect predictions; lower is better. |
 | Calibration | Observed win rate versus mean prediction within predeclared probability bins; include bin counts. | Indicates whether reported probabilities are trustworthy. |
@@ -103,7 +123,8 @@ The later evaluation report should distinguish: requirements **passed**, **faile
 - **Glicko-2** is the selected rating method and Elo the comparison baseline and fallback. The rating-period approach, initial values and tuning are declared in milestone 4, before the final evaluation.
 - Organizer-assigned ratings are a baseline **only if genuinely collected before matches**; the application uses player self-assessment for onboarding, which is the primary baseline.
 - Doubles rating/aggregation and displayed skill-band conversion remain **TBD**. Organizer-resolved disputes count towards ratings once (FR-29); void matches do not.
-- Initial field evidence consists of **three player interviews**; there were no organizer interviews. Further evaluation with organizers is desirable.
+- Initial field evidence consists of three interviews; there were no organizer interviews. Organizer interviews are planned as ATC-56, due 17 January 2027 (see `docs/project-management/effort-estimate-and-sprint-plan.md`).
+- The research question is answered in two studies (section 4.1): an archival evaluation on public data and an exploratory amateur pilot. Study A data are not amateur data, which limits how far its results transfer.
 - This document is a **future verification and evaluation plan**, not evidence of tests already completed. Measurements, predictive scores and application outcomes **have not yet been collected**.
 
 ## 8. Responsibilities and milestones
@@ -116,3 +137,5 @@ The later evaluation report should distinguish: requirements **passed**, **faile
 | Final report | State fulfilled requirements, results, limitations and deviations. | Joint | Final evaluation chapter. |
 
 **PA1 (December 2026):** only this plan and the analysis materials are expected; the table above describes later work, not existing results.
+
+**PA2 (December 2026):** section 4 revised after the supervisor's feedback (two-study design, archival datasets, AUC added as a metric). Acceptance test IDs for all requirements are in `docs/requirements/traceability-matrix.md`.
