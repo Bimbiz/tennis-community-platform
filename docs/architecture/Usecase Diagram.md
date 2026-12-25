@@ -1,71 +1,8 @@
 # Use Case Diagram
 
-Editable source (Mermaid, rendered by GitHub; edit here or at https://mermaid.live). Updated in PA2: UC-23 added after the supervisor's feedback.
+![Use Case Diagram](use-case-diagram.svg)
 
-```mermaid
-flowchart LR
-    Guest(["Guest"])
-    RU(["Registered user"])
-    Player(["Player"])
-    Org(["Tournament organizer"])
-    Player -. is a .-> RU
-    Org -. is a .-> RU
-
-    subgraph SYS["Amateur Tennis Community Platform"]
-        UC01(["UC-01 Register account"])
-        UC02(["UC-02 Log in"])
-        UC03(["UC-03 Manage profile and contact sharing"])
-        UC04(["UC-04 Browse tournaments"])
-        UC05(["UC-05 View schedules, draws and results"])
-        UC06(["UC-06 Find opponent or partner"])
-        UC23(["UC-23 Invite to play and share contact"])
-        UC07(["UC-07 Register for tournament"])
-        UC08(["UC-08 Register as a team with a partner"])
-        UC09(["UC-09 Submit match result"])
-        UC10(["UC-10 Confirm match result"])
-        UC11(["UC-11 Dispute match result"])
-        UC12(["UC-12 View rating and level"])
-        UC13(["UC-13 View statistics and match history"])
-        UC14(["UC-14 Match players by rating (system)"])
-        UC15(["UC-15 Update player ratings (system)"])
-        UC16(["UC-16 Create tournament"])
-        UC17(["UC-17 Manage registrations"])
-        UC18(["UC-18 Form doubles pairs automatically"])
-        UC19(["UC-19 Generate round pairings"])
-        UC20(["UC-20 Schedule matches"])
-        UC21(["UC-21 Resolve disputed result"])
-        UC22(["UC-22 Publish final standings"])
-    end
-
-    Guest --- UC01
-    RU --- UC02
-    RU --- UC03
-    RU --- UC04
-    RU --- UC05
-    Player --- UC06
-    Player --- UC23
-    Player --- UC07
-    Player --- UC09
-    Player --- UC10
-    Player --- UC12
-    Player --- UC13
-    Org --- UC16
-    Org --- UC17
-    Org --- UC18
-    Org --- UC19
-    Org --- UC20
-    Org --- UC21
-    Org --- UC22
-
-    UC06 -. include .-> UC14
-    UC23 -. extend .-> UC06
-    UC08 -. extend .-> UC07
-    UC11 -. extend .-> UC10
-    UC10 -. include .-> UC15
-    UC21 -. include .-> UC15
-    UC18 -. include .-> UC14
-    UC19 -. include .-> UC14
-```
+Editable source: `use-case-diagram.svg` (opens in draw.io, Figma or a text editor). Updated in PA2: UC-23 added after the supervisor's feedback; UC-11 (dispute) is no longer drawn as an extension of UC-10, in line with the "Relationships" section.
 
 The diagram shows what people can do with the Amateur Tennis Community Platform. The rectangle is the system, the ovals inside it are use cases, and the stick figures outside are the actors.
 
@@ -80,7 +17,7 @@ Notifications and admin functions are not shown. Push notifications are a "could
 
 ## Use cases
 
-The two use cases drawn with a white fill (UC-14 and UC-15, see the legend) are done automatically by the system. They have no actor of their own and are reached only through «include» from other use cases.
+The two use cases drawn with a white fill and a dashed border (UC-14 and UC-15) are done automatically by the system. They have no actor of their own and are reached only through «include» from other use cases.
 
 | ID | Use case | Actor | Relationship | What it means |
 |---|---|---|---|---|
@@ -136,4 +73,6 @@ Every item in the project scope is covered by at least one use case.
 
 ## Files
 
-- `image-1.png`: earlier exported image (October 2026), kept for history; the Mermaid block at the top of this file is the editable source and the current version.
+- `use-case-diagram.svg`: editable source and current version of the diagram.
+- `use-case-diagram.png`: export for reports; export it again after each edit.
+- `image-1.png`: earlier image (October 2026), kept for history.
