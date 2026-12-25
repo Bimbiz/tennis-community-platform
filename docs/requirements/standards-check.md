@@ -80,7 +80,7 @@ The standard lists the characteristics a single requirement should have: necessa
 | Correct pairing | Component view (Matchmaking module), PoC tests | Organizers |
 | Feasibility | Component view, ADRs, effort estimate | Team, supervisor |
 
-**Result and actions.** Before PA2 the context, use case and component views existed only as images. In PA2 the use case and component diagrams get editable Mermaid sources (ATC-39), the state and deployment views are added (ATC-40), the ER, sequence and context diagrams follow in ATC-46, and the ADRs give the rationale (ATC-45).
+**Result and actions.** Before PA2 the context, use case and component views existed only as images. In PA2 the use case and component diagrams get editable sources (ATC-39), the state and deployment views are added (ATC-40), the ER, sequence and context diagrams follow in ATC-46, and the ADRs give the rationale (ATC-45).
 
 **Not applied.** We do not define formal architecture frameworks or model kinds; the standard does not require them, and they would add no value at this scale.
 
