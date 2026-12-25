@@ -2,8 +2,8 @@
 
 **Project:** Amateur Tennis Community Platform  
 **Task:** ATC-12 - Define Requirement Priorities and Acceptance Criteria  
-**Status:** v0.3 — reviewed for Capstone PA1, December 2026; the Must requirements form the agreed MVP (see `docs/proposal/project-proposal.md` §7 and §12)  
-**Coverage:** FR-01–FR-44 and NFR-01–NFR-22
+**Status:** v0.4 - PA2, December 2026: UC-06 references added to FR-05 to FR-08; FR-45 (invitation to play and contact sharing) added after the supervisor's feedback; acceptance test IDs are in `traceability-matrix.md`. The Must requirements form the agreed MVP (see `docs/proposal/project-proposal.md`, sections 7 and 12)  
+**Coverage:** FR-01 to FR-45 and NFR-01 to NFR-22
 
 ## Purpose and source of truth
 
@@ -32,10 +32,10 @@ Priorities are copied from the source documents. Any change must be approved by 
 | FR-02 | Must | After a confirmed match, the player rating changes according to the selected documented method; changing an initial self-assessment alone does not count as a confirmed match result. | F2, F3, F4, F5; `interview-findings-requirements.md` |
 | FR-03 | Must | A submitted result remains pending and does not affect the rating until an eligible opponent confirms it, or until the organizer resolves a dispute about it (FR-29). | F2; `interview-findings-requirements.md` |
 | FR-04 | Should | New or inactive players display a provisional indicator and the date of their last recorded match. | F3, F15; `interview-findings-requirements.md` |
-| FR-05 | Must | A search with a chosen level range returns only players within that range (or a clearly labelled empty state). | F1, F6; `interview-findings-requirements.md` |
-| FR-06 | Should | An availability filter restricts results to the selected time window; a published play-now/weekend request can be found. | F6, F10; `interview-findings-requirements.md` |
-| FR-07 | Should | Selecting an area or distance filter restricts visible results accordingly when a player has opted to share the necessary location; distances are shown in bands (NFR-22). | F6, F11; `interview-findings-requirements.md` |
-| FR-08 | Should | A player can view previous doubles partners and receive a proposed pairing generated from recorded levels. | F9; `interview-findings-requirements.md` |
+| FR-05 | Must | A search with a chosen level range returns only players within that range (or a clearly labelled empty state). | F1, F6; UC-06; `interview-findings-requirements.md` |
+| FR-06 | Should | An availability filter restricts results to the selected time window; a published play-now/weekend request can be found. | F6, F10; UC-06; `interview-findings-requirements.md` |
+| FR-07 | Should | Selecting an area or distance filter restricts visible results accordingly when a player has opted to share the necessary location; distances are shown in bands (NFR-22). | F6, F11; UC-06; `interview-findings-requirements.md` |
+| FR-08 | Should | A player can view previous doubles partners and receive a proposed pairing generated from recorded levels. | F9; UC-06; `interview-findings-requirements.md` |
 | FR-09 | Should | A tournament participant can open one page showing the current draw, schedule and recorded results. | F7, F8; `interview-findings-requirements.md` |
 | FR-10 | Should | After the next round is published, the participant sees the assigned opponent and time in the app (next-match card or in-app notification). Push delivery is optional and not required for this check. | F7, F8; `interview-findings-requirements.md` |
 | FR-11 | Should | Match history shows, for each recorded match, opponent(s), score and date. | F8; `interview-findings-requirements.md` |
@@ -79,6 +79,7 @@ Priorities are copied from the source documents. Any change must be approved by 
 | FR-42 | Must | After a result is submitted, disputed and resolved, its history shows all three steps with actor and time; each rating change is linked to the match that caused it. | UC-10, UC-15, UC-21; Risk 14 |
 | FR-43 | Could | A casual match can be submitted and confirmed; until rating for casual matches is enabled, it appears in match history but does not change ratings. | UC-09; F6 |
 | FR-44 | Could | Opening a shared tournament link shows the tournament page, after sign-in if needed. | UC-04; DD-04; F7 |
+| FR-45 | Must | After an invitation is accepted, both players see each other's chosen contact method; before acceptance, after a decline or after expiry, no contact details are returned; a blocked player cannot send new invitations. | UC-06; F6; supervisor feedback, 25 December 2026 |
 
 **Scope caveat:** Organizer workflows in FR-19–FR-31 and FR-36–FR-42 largely originate from the agreed project proposal, the use case diagram and the risk register. There were no organizer interviews in the three-user sample; these rows are not presented as direct interview findings.
 

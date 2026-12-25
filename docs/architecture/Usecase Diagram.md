@@ -1,6 +1,8 @@
 # Use Case Diagram
 
-![Use Case Diagram](image-1.png)
+![Use Case Diagram](use-case-diagram.svg)
+
+Editable source: `use-case-diagram.svg` (opens in draw.io, Figma or a text editor). Updated in PA2: UC-23 added after the supervisor's feedback; UC-11 (dispute) is no longer drawn as an extension of UC-10, in line with the "Relationships" section.
 
 The diagram shows what people can do with the Amateur Tennis Community Platform. The rectangle is the system, the ovals inside it are use cases, and the stick figures outside are the actors.
 
@@ -15,7 +17,7 @@ Notifications and admin functions are not shown. Push notifications are a "could
 
 ## Use cases
 
-The two use cases drawn with a white fill (UC-14 and UC-15, see the legend) are done automatically by the system. They have no actor of their own and are reached only through «include» from other use cases.
+The two use cases drawn with a white fill and a dashed border (UC-14 and UC-15) are done automatically by the system. They have no actor of their own and are reached only through «include» from other use cases.
 
 | ID | Use case | Actor | Relationship | What it means |
 |---|---|---|---|---|
@@ -24,7 +26,7 @@ The two use cases drawn with a white fill (UC-14 and UC-15, see the legend) are 
 | UC-03 | Manage profile | Registered User | | Edit name, area, contact details and self-assessed starting level; delete the account |
 | UC-04 | Browse tournaments | Registered User | | See upcoming and running tournaments |
 | UC-05 | View schedules, draws and results | Registered User | | See match times, draws and results of a tournament |
-| UC-06 | Find opponent or partner | Player | includes UC-14 | Get suggestions for players at a similar level |
+| UC-06 | Find opponent or partner | Player | includes UC-14 | Get suggestions for players at a similar level, send an invitation to play and, after it is accepted, see the contact method the other player shares (FR-45) |
 | UC-07 | Register for tournament | Player | | Sign up for a singles or doubles tournament; withdraw before registration closes |
 | UC-08 | Register as a team with a partner | Player | extends UC-07 | While signing up for a doubles tournament, invite a chosen partner. The team is registered only after the invited partner (also a Player) accepts. |
 | UC-09 | Submit match result | Player | | Enter the score of a tournament match the player played |
@@ -41,6 +43,7 @@ The two use cases drawn with a white fill (UC-14 and UC-15, see the legend) are 
 | UC-20 | Schedule matches | Organizer | | Assign times and courts to matches |
 | UC-21 | Resolve disputed result | Organizer | includes UC-15 | Decide the correct score, or void the match, when players disagree. A resolved score updates ratings once. Not available to an organizer who played in the match. |
 | UC-22 | Publish final standings | Organizer | | Finish the tournament and publish the final table |
+| UC-23 | Invite to play and share contact | Player | extends UC-06 | Send an invitation to a player found through search; after the invitation is accepted, both players see the contact method the other shares (FR-45) |
 
 ## Relationships
 
@@ -70,4 +73,6 @@ Every item in the project scope is covered by at least one use case.
 
 ## Files
 
-- `image-1.png`: exported image of the diagram. The editable source is not yet in the repository; when it is added, export the image again after each edit so the two stay in sync.
+- `use-case-diagram.svg`: editable source and current version of the diagram.
+- `use-case-diagram.png`: export for reports; export it again after each edit.
+- `image-1.png`: earlier image (October 2026), kept for history.
