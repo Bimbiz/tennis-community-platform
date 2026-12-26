@@ -2,7 +2,9 @@
 
 In this document we describe the main risks of our diploma project, the Amateur Tennis Community Platform, and what we plan to do about them. We also list the things outside our team that the project depends on, such as developer accounts, services and people.
 
-The list was made on 19 October 2026. We plan to look at it again at the end of each milestone, update the scores and add new risks if something comes up.
+**Task:** ATC-18, extended in ATC-47 (PA2)
+
+The list was made on 19 October 2026. On 25 December 2026 we added risks 15 to 19, one of them after the delay in November, and the quantitative assessment below. We plan to look at it again at the end of each milestone, update the scores and add new risks if something comes up.
 
 ## How we rated the risks
 
@@ -36,6 +38,11 @@ Each risk has a person responsible for it. Timur works on the mobile app (Flutte
 | 12 | Writing the thesis takes time away from development | Schedule | 2 | 2 | 4 | Both |
 | 13 | We lose code or data | Technical | 1 | 3 | 3 | Both |
 | 14 | Players or organizers manipulate ratings with fake or wrong results | Security / data integrity | 2 | 3 | **6** | Arlan |
+| 15 | Work stops between deadlines, as it did from November to mid-December 2026 | Schedule | 2 | 3 | **6** | Both |
+| 16 | We rely on code drafted with AI that its owner cannot explain or fix | Technical / organisational | 2 | 3 | **6** | Both |
+| 17 | Hosting in Kazakhstan costs more than planned | Financial | 2 | 2 | 4 | Arlan |
+| 18 | We have to pay for the app store accounts | Financial | 2 | 1 | 2 | Timur |
+| 19 | A free service becomes paid, or the exchange rate rises | Financial | 2 | 1 | 2 | Both |
 
 Risk 14 was added on 23 October 2026, after a minor fixes before supervisor's review of the project documents.
 
@@ -44,10 +51,55 @@ Risk matrix (numbers are risk IDs):
 | Probability \ Impact | Low (1) | Medium (2) | High (3) |
 |---|---|---|---|
 | **High (3)** | | 7 | 10 |
-| **Medium (2)** | | 4, 5, 6, 9, 12 | 1, 2, 3, 8, 11, 14 |
+| **Medium (2)** | 18, 19 | 4, 5, 6, 9, 12, 17 | 1, 2, 3, 8, 11, 14, 15, 16 |
 | **Low (1)** | | | 13 |
 
 We think the biggest risk is the scope (risk 10). Most of the other major risks are connected to the parts that make our app different from a normal tournament app: the rating, the pairings and the data we need to test them.
+
+## Quantitative assessment
+
+For every risk we also estimated the probability in percent and the cost if it happens: extra working hours and money. Expected value = probability x impact. It shows how large a reserve we need.
+
+**How the numbers were made.** They are a first draft prepared with an AI assistant on 25 December 2026. The owner of each risk has to check them; they are updated at every milestone. The percentages match the scores above: Low is up to 20%, Medium is 25 to 50%, High is 55% and more. The effort IDs (E1 to E22) are from `effort-estimate-and-sprint-plan.md`.
+
+| No. | Probability | Impact (h) | Expected (h) | Impact (tenge) | Expected (tenge) | Owner | Response | When |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 35% | 16 | 5.6 | - | - | Arlan | Mitigate: generated API client, review of every API change | E2, sprints S1 and S2 |
+| 2 | 30% | 20 | 6.0 | - | - | Arlan | Mitigate: proof of concept (ATC-44), simulation; fallback Elo | E13, E15 |
+| 3 | 40% | 20 | 8.0 | - | - | Arlan | Mitigate: test cases for 7, 8, 9 and 12 players; fallback: organizer edits the pairs | E9, E14 |
+| 4 | 25% | 12 | 3.0 | - | - | Arlan | Mitigate: one transaction, row locks, tests AT-30 and AT-N13 | E10, E13 |
+| 5 | 35% | 10 | 3.5 | - | - | Timur | Avoid: install the APK directly, no push in the first version | E21 |
+| 6 | 30% | 14 | 4.2 | - | - | Both | Mitigate: ADRs with a deadline for every open decision | E4, sprint S1 |
+| 7 | 60% | 15 | 9.0 | - | - | Arlan | Mitigate: public match archives (verification plan, section 4) and simulated data | E15, E20 |
+| 8 | 25% | 24 | 6.0 | - | - | Both | Avoid: generated data until the server in Kazakhstan is ready | E4, E21 |
+| 9 | 50% | 12 | 6.0 | - | - | Both | Mitigate: interviews with organizers (ATC-56), testers from the club | E6, E19 |
+| 10 | 65% | 40 | 26.0 | - | - | Both | Mitigate: MoSCoW, cut Could and then Should requirements | every sprint review |
+| 11 | 30% | 30 | 9.0 | - | - | Both | Mitigate: mock server, README, review of each other's code | every pull request |
+| 12 | 45% | 20 | 9.0 | - | - | Both | Mitigate: write the chapters during milestones 4 and 5 | E22 |
+| 13 | 5% | 16 | 0.8 | - | - | Both | Mitigate: push every working day, automatic backup for real data | every working day |
+| 14 | 30% | 12 | 3.6 | - | - | Arlan | Mitigate: confirmation by the opponent, audit trail, test with fake results | E10, E15 |
+| 15 | 50% | 25 | 12.5 | - | - | Both | Mitigate: all issues of a sprint are created before it starts; a short call every week | sprint S1 and later |
+| 16 | 35% | 15 | 5.2 | - | - | Both | Mitigate: the owner reads, runs and changes the code before merging and explains it to the other member | before each merge |
+| 17 | 40% | 6 | 2.4 | 51,000 | 20,400 | Arlan | Mitigate: compare three providers, monthly payment, rent only for the pilot | E21, before milestone 5 |
+| 18 | 30% | 3 | 0.9 | 57,000 | 17,100 | Timur | Accept: show the app as an APK and on a simulator; pay only if testers need the stores | decision before milestone 5 |
+| 19 | 25% | 4 | 1.0 | 20,000 | 5,000 | Both | Accept: use free plans, keep a small reserve | check at each milestone |
+| **Total** | | | **122** | | **42,500** | | | |
+
+**What this means for the plan.**
+
+- The expected loss is about 122 hours, or 29% of the 415 hours in the plan. We have about 380 to 480 hours in total until June, so there is no room for all risks. This is why the order of cuts in the sprint plan is part of the plan and not only an emergency measure.
+- The five largest expected losses are the scope (risk 10), the pause between deadlines (15), one developer per part (11), the lack of match data (7) and the thesis (12). Three of them are about time and only one is technical.
+- The money at risk is small. A reserve of about 43,000 tenge covers the expected cost; in the worst case, if all three financial risks happen, we need about 128,000 tenge on top of the hosting budget.
+
+### Financial risks
+
+Exchange rates of the National Bank: 459.23 tenge for 1 USD on 25 December 2026 and about 5.58 tenge for 1 Russian rouble in the same week [7][8].
+
+**17. Hosting in Kazakhstan costs more than planned (score 4).** We need a server only for the pilot and the defence, about three months. Catalogue prices for a server with 4 GB of memory in Kazakhstan are between 2,566 and 5,600 roubles a month, about 14,300 to 31,200 tenge [9]. Our budget uses the lower price: about 43,000 tenge for three months. If we need the more expensive provider, it is about 51,000 tenge more. These are prices from a comparison site, so we ask the providers directly before choosing. *If it happens anyway:* we run the server only in the weeks of the pilot and before the defence.
+
+**18. We have to pay for the app store accounts (score 2).** A Google Play developer account costs 25 USD once [10], the Apple Developer Program costs 99 USD per year [2]: about 57,000 tenge together. We do not need them for the defence. *If it happens anyway:* we pay only for Google Play, about 11,500 tenge.
+
+**19. A free service becomes paid, or the exchange rate rises (score 2).** Email delivery, CI minutes and AI tools have free or cheap plans that can change, and the prices are in dollars. We assume up to 20,000 tenge for the whole project; this is our guess, not a price. *If it happens anyway:* we verify accounts by hand during the pilot and run the tests locally.
 
 ## Major risks and how we deal with them
 
@@ -121,6 +173,22 @@ A trustworthy rating is the main reason to use our app, but the rules make some 
 
 **If it happens anyway:** we count only tournaments from organizers we know (for example our pilot club) for ratings, and we describe the limitation in the thesis.
 
+### 15. Work stops between deadlines (score 6)
+
+This risk already happened: from November to mid-December 2026 nothing was closed on the board, because both of us were busy with other courses of the trimester and then had the holidays. Milestone 2 was not split into issues, so the board did not show the delay.
+
+**Mitigation:** every sprint gets its issues, owners and due dates before it starts. Once a week we have a short call: what is done, what is blocked, what is next. Exam weeks and holidays are planned as weeks with low capacity.
+
+**If it happens anyway:** we do not try to catch up on everything. We cut scope in the order given in the sprint plan.
+
+### 16. We rely on code drafted with AI that its owner cannot explain or fix (score 6)
+
+A large part of the first code and documents was drafted with AI tools. If the owner does not understand it, he cannot find mistakes or answer questions at the defence.
+
+**Mitigation:** before merging, the owner reads the code, runs the tests, changes something and explains it to the other member. Important behaviour is covered by tests with known values, for example Glickman's example. AI use is written down in the AI Use Statement.
+
+**If it happens anyway:** we replace the part with a simpler solution that we can explain, for example Elo instead of Glicko-2.
+
 ## Other risks
 
 **4. Result confirmation and rating updates go wrong (score 4).** Two players might enter different scores, someone might press "confirm" twice, or a dispute might be solved after other matches have already changed the ratings. To avoid this, the rating changes in the same database transaction as the result confirmation, and pressing "confirm" twice doesn't count the result twice. A disputed result doesn't count until the organizer resolves it; the resolved result then counts once, and an organizer can't resolve a dispute in a match they played. We also save the rating history, so if an old result is corrected, the affected ratings can be recalculated by replaying the confirmed results in order.
@@ -167,3 +235,7 @@ Because of this, we start with the backend part of the "must have" features. In 
 4. Apple Developer Forums, discussion of the error "Personal development teams … do not support the Push Notifications capability": https://developer.apple.com/forums/thread/718388
 5. Google Play Console Help, *App testing requirements for new personal developer accounts*: https://support.google.com/googleplay/android-developer/answer/14151465
 6. AmCham Kazakhstan, *Data localization issue brief* (15 May 2026): https://amcham.kz/wp-content/uploads/2026/05/2026-05-15_AmCham_DataLocalization_Issue-Brief_ENG_v5.pdf
+7. Zaim, *Official USD rate of the National Bank of Kazakhstan for 25 December 2026*: https://zaim.com/kz/news-kz/ofitsialnyy-kurs-dollara-natsbanka-rk-na-25-dekabrya-2026/
+8. Airpress, *Exchange rates of the National Bank, December 2026*: https://airpress.kz/economics/kurs-valyut-na-23-dekabrya-2026/
+9. HostingHub, *Virtual servers in Kazakhstan, 2026*: https://hostinghub.ru/vps-search/adminpanel/sobstvennaya-32/os/linux-49/server_location/kazahstan-6/virtualization/kvm-81
+10. Google Play Console Help, *Get started with Play Console*: https://support.google.com/googleplay/android-developer/answer/6112435
