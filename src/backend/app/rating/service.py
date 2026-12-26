@@ -56,8 +56,6 @@ def apply_result(session: Session, match: Match, when: datetime | None = None) -
     }
     p1, p2 = locked[match.player1_id], locked[match.player2_id]
     s1 = 1.0 if match.winner_id == p1.id else 0.0
-    if match.winner_id not in (match.player1_id, match.player2_id):
-    raise ValueError("winner_id must be one of the two players")
 
     # Uncertainty grows with time since each player's last match (verification plan, 4.2).
     g1, g2 = _as_glicko(p1), _as_glicko(p2)
