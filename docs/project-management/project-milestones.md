@@ -2,7 +2,7 @@
 
 In this document we describe the main milestones of our diploma project, the Amateur Tennis Community Platform. The plan shows how we want to move from research and planning, which we are finishing now for the first pre-defense, to a tested app and the final defense.
 
-**About the dates.** The first pre-defense is on 24 October 2026. The other dates are approximate, because the university sets them, and we will update this plan when they are announced. For now we assumed that the second pre-defense is at the end of March or the start of April 2027, at the end of milestone 4, and that the final defense is around June 2027. We also left time for the winter exams and holidays.
+**About the dates.** The first pre-defense is on 24 October 2026. The other dates are approximate, because the university sets them, and we will update this plan when they are announced. On 26 December 2026 the second pre-defense was announced for 23 January 2027, earlier than we had assumed (the end of milestone 4, in spring). At that date we show the midterm prototype and the finished design; see `effort-estimate-and-sprint-plan.md`. We still assume that the final defense is around June 2027. We also left time for the winter exams and holidays.
 
 ## Overview
 
@@ -11,7 +11,7 @@ In this document we describe the main milestones of our diploma project, the Ama
 | 1 | Research and planning (first pre-defense) | September – October 2026 | Requirements, comparisons, first diagrams and the project plan |
 | 2 | Design and architecture | November 2026 | Database design, API specification, UI mockups, ready development environment |
 | 3 | Core implementation | December 2026 – mid-February 2027 | A tournament can be run in the app from creation to final standings |
-| 4 | Rating and matchmaking | mid-February – March 2027 | Glicko-2 ratings (with an Elo baseline), rating-based Swiss pairings, automatic doubles pairs, opponent search. Ends with the second pre-defense. |
+| 4 | Rating and matchmaking | mid-February – March 2027 | Glicko-2 ratings (with an Elo baseline), rating-based Swiss pairings, automatic doubles pairs, opponent search. Ends with an internal demo. |
 | 5 | Testing and evaluation | April – mid-May 2027 | Tests, a pilot tournament with real players, evaluation of the rating |
 | 6 | Final integration and documentation | mid-May – June 2027 | Final version of the app, thesis and presentation, final defense |
 
@@ -40,7 +40,7 @@ What we have done:
 
 ## 2. Design and architecture
 
-**Period:** November 2026 (about 4 weeks).
+**Period:** planned for November 2026 (about 4 weeks). **Status (December 2026):** delayed; the ER diagram and the API specification were not done in November, because both members were busy with other courses of the trimester and then had the holidays. The ER diagram is moved to PA2 (ATC-46, 27 December 2026). The rest is moved to sprint S1, 28 December 2026 to 10 January 2027, with the OpenAPI specification finished in S2. The updated schedule for all later milestones is in `effort-estimate-and-sprint-plan.md`.
 
 In this milestone we turn the requirements and the draft diagrams into a design that we can actually start coding from.
 
@@ -83,7 +83,7 @@ Mobile app (Timur):
 
 ## 4. Rating and matchmaking
 
-**Period:** mid-February – end of March 2027 (about 6 weeks). It ends with the second pre-defense.
+**Period:** mid-February – end of March 2027 (about 6 weeks). It ends with an internal demo.
 
 This milestone is about the main idea of our project: ratings based on match results, and matching players and teams by level.
 
@@ -100,7 +100,7 @@ Main tasks:
 - Opponent and partner search by level.
 - Rating, statistics and match history screens in the app.
 
-**Done when:** confirmed results change the ratings correctly, the app generates pairings and doubles pairs for test tournaments of 7–12 players without mistakes, and search shows players of a similar level. We show this at the second pre-defense.
+**Done when:** confirmed results change the ratings correctly, the app generates pairings and doubles pairs for test tournaments of 7–12 players without mistakes, and search shows players of a similar level. We show this at the internal demo.
 
 If this milestone takes longer than planned, we use the backup plans from the risk register: plain Elo instead of Glicko-2, and pairings that the organizer confirms by hand (risks 2 and 3).
 
