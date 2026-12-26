@@ -1,6 +1,6 @@
 # ADR 0004: SQLAlchemy 2 with Alembic
 
-**Status:** Proposed, December 2026. Used in the proof of concept; to be accepted by both members before sprint S1  
+**Status:** Proposed, December 2026. Used for the PA2 proof of concept and the midterm prototype; accepted or replaced before task E1 (database schema with migrations), because a later change would mean rewriting the models and queries  
 **Drivers:** ADR 0001 (shared transaction), ADR 0003 (row locks), NFR-06, NFR-17
 
 ## Context
