@@ -1,8 +1,32 @@
 # System Context Diagram
 
-![System Context Diagram](image.png)
+Editable source (Mermaid, rendered by GitHub). Export: `system-context-diagram.png`. Updated in PA2 (ATC-46): source added, the player's arrows were reversed in the old image and are corrected, organizers only resolve disputes, invitations to play (FR-45) added.
 
-The diagram shows the Amateur Tennis Community Platform as a single system, the people who use it, and the external services it depends on. The dashed frame marks the system boundary. Everything inside it is built by our team, and everything outside it is a person or a third-party service.
+```mermaid
+flowchart LR
+    Player(["Player<br/>amateur tennis player"])
+    Org(["Tournament organizer<br/>runs tournaments for a club"])
+
+    subgraph SYS["Amateur Tennis Community Platform (system boundary)"]
+        App["Mobile application<br/>Flutter, Android and iOS"]
+        Back["Backend server<br/>FastAPI and PostgreSQL<br/>accounts, tournaments,<br/>results, Glicko-2 rating"]
+        App <-- "REST/JSON over HTTPS" --> Back
+    end
+
+    Push["Push notification service<br/>FCM / APNs (planned)"]
+    Mail["Email service<br/>(planned)"]
+
+    Player <-- "sends: registration, sign-ups,<br/>invitations, results, confirmations<br/>gets: schedule, draws, results, level" --> App
+    Org <-- "sends: tournaments, schedule,<br/>dispute resolutions<br/>gets: registrations, pairs, results" --> App
+    Back -- "notification requests" --> Push
+    Push -. "push notifications" .-> App
+    Back -- "verification and<br/>password reset emails" --> Mail
+
+    classDef ext stroke-dasharray:5 4,fill:#ffffff,stroke:#555555,color:#111111
+    class Push,Mail ext
+```
+
+The diagram shows the Amateur Tennis Community Platform as a single system, the people who use it, and the external services it depends on. The large frame marks the system boundary. Everything inside it is built by our team, and everything outside it is a person or a third-party service.
 
 Inside the boundary we show only the two main parts, so it's clear where the mobile app sits:
 
@@ -13,7 +37,7 @@ The two parts talk to each other through a REST/JSON API over HTTPS.
 
 ## Actors
 
-- **Player.** An amateur tennis player who registers, joins tournaments (alone or as a premade team), submits match results, confirms or disputes the results their opponents submit, and follows their schedule, rating, level and match history.
+- **Player.** An amateur tennis player who registers, joins tournaments (alone or as a premade team), submits match results, confirms or disputes the results their opponents submit, invites other players to play (FR-45), and follows their schedule, rating, level and match history.
 - **Tournament Organizer.** A person who runs tournaments for a club or community: creates tournaments, manages registrations and schedules, and resolves disputed results. Organizers do not enter or confirm results on behalf of players. The organizer sees registration lists, automatically generated doubles pairs, draws and results.
 
 ## External services
@@ -27,7 +51,7 @@ Both external services are shown with dashed borders because they are planned: p
 
 | From | To | Information |
 |---|---|---|
-| Player | Mobile app | Registration, tournament sign-ups (solo or team), submitted results, confirmations and disputes |
+| Player | Mobile app | Registration, tournament sign-ups (solo or team), invitations to play, submitted results, confirmations and disputes |
 | Mobile app | Player | Schedules, draws, results, rating, level and match history |
 | Organizer | Mobile app | New tournaments, registration and schedule management, resolutions of disputed results |
 | Mobile app | Organizer | Registration lists, generated doubles pairs, draws and results |
@@ -38,4 +62,5 @@ Both external services are shown with dashed borders because they are planned: p
 
 ## Files
 
-- `image.png`: exported image of the diagram. The editable source is not yet in the repository; when it is added, export the image again after each edit so the two stay in sync.
+- `system-context-diagram.png`: export of the current diagram; export it again after each edit.
+- `image.png`: earlier image (October 2026), kept for history. The Mermaid block above is the current, editable version.
