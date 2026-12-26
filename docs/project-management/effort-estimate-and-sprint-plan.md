@@ -2,7 +2,7 @@
 
 **Project:** Amateur Tennis Community Platform  
 **Task:** ATC-41 (PA2)  
-**Status:** draft, 25 December 2026, to be reviewed by both team members. Replaces the dates in `project-milestones.md`, which assumed that milestone 2 would finish in November 2026.
+**Status:** Reviewed by both team members, 26 December 2026. Replaces the dates in `project-milestones.md`, which assumed that milestone 2 would finish in November 2026.
 
 ## 1. Where we are
 
@@ -11,7 +11,7 @@ Milestone 1 (research and planning) is complete and was extended for PA1. Milest
 ## 2. Estimation method
 
 - **Unit:** person-hours of focused work, including code review and documentation for the task.
-- **Technique:** three-point (PERT) estimate for each major task: E = (O + 4M + P) / 6, where O is optimistic, M most likely and P pessimistic. The O, M and P values are a first draft prepared with an AI assistant and still have to be checked and corrected by the person who owns each task; they are revised at each sprint review.
+- **Technique:** three-point (PERT) estimate for each major task: E = (O + 4M + P) / 6, where O is optimistic, M most likely and P pessimistic. The O, M and P values are a first draft prepared with an AI assistant and were checked by the person who owns each task; they are revised at each sprint review.
 - **Uncertainty:** tasks we have not done before (Docker and CI setup, Flutter after a break, Glicko-2 tuning) have a wider O to P range.
 - **Capacity assumption:** about 10 hours per person per week during the Capstone course (the course workload is about 150 hours per student, part of which goes to reports) and about 8 hours per week during the production internship. Holidays from 31 December to 2 January and the exam weeks are treated as low-capacity weeks.
 
