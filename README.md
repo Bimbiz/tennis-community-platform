@@ -24,8 +24,8 @@ The proposed platform aims to address these limitations through centralized tour
 
 | Team Member | Group | Responsibility |
 |---|---|---|
-| Timur Bizinskiy | SE-2412 | Mobile Development — Flutter/Dart |
-| Arlan Tulegenov | SE-2429 | Backend Development — Python/FastAPI |
+| Timur Bizinskiy | SE-2412 | Mobile Development, Flutter/Dart |
+| Arlan Tulegenov | SE-2429 | Backend Development, Python/FastAPI |
 
 **Academic Supervisor:** Zhibek Sarsenova, Senior Lecturer
 
@@ -65,7 +65,7 @@ Detailed scope and requirements are maintained in the project documentation.
 
 ## Project Status
 
-**Current stage:** Capstone Project, PA1 (Problem Definition and Related Work). Submitted version: Git tag `pa1`.
+**Current stage:** Capstone Project, PA2 (Project Plan, Requirements and Design). Submitted versions: Git tags `pa1` and `pa2`.
 
 Completed:
 
@@ -73,11 +73,30 @@ Completed:
 - Three user interviews and an interview findings → requirements analysis
 - Critical literature review (21 scientific sources) and literature analysis table
 - Comparison of five existing systems on eight criteria and of six technology decisions
-- Functional and non-functional requirements with MoSCoW priorities and acceptance criteria
-- System context, use case and component diagrams; Figma prototype of key screens
-- Verification and evaluation plan, milestone plan and risk register
+- 45 functional and 22 non-functional requirements with priorities, acceptance criteria and one acceptance test ID each
+- Context, use case, component, state, deployment, ER and sequence diagrams with editable sources; six architecture decision records
+- Clickable Figma prototype with 14 screens
+- Proof of concept of the rating module (Glicko-2, Elo) with automated tests that run on every pull request
+- Verification and evaluation plan, effort estimate, sprint plan and quantitative risk register
 
-Next: interviews with tournament organizers, database and API design, then core implementation (see `docs/project-management/project-milestones.md`).
+Next: the midterm prototype of the core scenario, then sprint S1 (see `docs/project-management/effort-estimate-and-sprint-plan.md`).
+
+## PA2 Deliverables
+
+| PA2 report section | Repository evidence |
+|---|---|
+| Requirements specification | [`docs/requirements/interview-findings-requirements.md`](<docs/requirements/interview-findings-requirements.md>), [`docs/requirements/functional-requirements-addition.md`](<docs/requirements/functional-requirements-addition.md>), [`docs/requirements/non-functional-requirements.md`](<docs/requirements/non-functional-requirements.md>), [`docs/requirements/requirement-priorities-and-acceptance-criteria.md`](<docs/requirements/requirement-priorities-and-acceptance-criteria.md>), [`docs/requirements/traceability-matrix.md`](<docs/requirements/traceability-matrix.md>) |
+| Standards check | [`docs/requirements/standards-check.md`](<docs/requirements/standards-check.md>) |
+| Architecture and diagrams | [`docs/architecture/`](<docs/architecture/>) |
+| Architecture decisions | [`docs/architecture/adr/README.md`](<docs/architecture/adr/README.md>) |
+| Proof of concept and tests | [`src/backend/app/rating/`](<src/backend/app/rating/>), [`tests/backend/`](<tests/backend/>), [`.github/workflows/tests.yml`](<.github/workflows/tests.yml>) |
+| Prototype | [`docs/prototype/prototype.md`](<docs/prototype/prototype.md>) |
+| Verification and evaluation plan | [`docs/testing/verification-and-evaluation-plan.md`](<docs/testing/verification-and-evaluation-plan.md>) |
+| Project plan | [`docs/project-management/effort-estimate-and-sprint-plan.md`](<docs/project-management/effort-estimate-and-sprint-plan.md>) |
+| Risk register | [`docs/project-management/project-risks-and-dependencies.md`](<docs/project-management/project-risks-and-dependencies.md>) |
+| Supervisor feedback | [`docs/project-management/feedback-record.md`](<docs/project-management/feedback-record.md>) |
+| Backlog | YouTrack issues ATC-57 to ATC-70 (link below) |
+| AI use | [`docs/ai-use-statement.md`](<docs/ai-use-statement.md>), [`docs/ai-log.md`](<docs/ai-log.md>) |
 
 ## PA1 Deliverables
 
@@ -133,4 +152,21 @@ the corresponding YouTrack issue IDs (ATC-XX).
 
 ## Setup and Testing
 
-Application setup, execution, and testing instructions will be added as the mobile and backend implementations become available.
+The rating module is the first part that can be run. It needs **Python 3.12**; the pinned packages may not install on newer versions.
+
+```
+git clone https://github.com/Bimbiz/tennis-community-platform.git
+cd tennis-community-platform
+python -m venv .venv
+```
+
+Activate the environment with `.venv\Scripts\Activate.ps1` (Windows PowerShell) or `source .venv/bin/activate` (macOS, Linux). Then:
+
+```
+pip install -r src/backend/requirements.txt
+python -m pytest -v
+```
+
+All 13 tests should pass. They use SQLite in memory, so no database server is needed. The same tests run in GitHub Actions on every pull request.
+
+Setup of the backend server and the mobile app will be added with the midterm prototype.
