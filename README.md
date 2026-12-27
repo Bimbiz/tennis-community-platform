@@ -65,7 +65,7 @@ Detailed scope and requirements are maintained in the project documentation.
 
 ## Project Status
 
-**Current stage:** Capstone Project, PA2 (Project Plan, Requirements and Design). Submitted versions: Git tags `pa1` and `pa2`.
+**Current stage:** Capstone Project, midterm review. Submitted versions: Git tags `pa1`, `pa2` and `mtr`.
 
 Completed:
 
@@ -79,7 +79,9 @@ Completed:
 - Proof of concept of the rating module (Glicko-2, Elo) with automated tests that run on every pull request
 - Verification and evaluation plan, effort estimate, sprint plan and quantitative risk register
 
-Next: the midterm prototype of the core scenario, then sprint S1 (see `docs/project-management/effort-estimate-and-sprint-plan.md`).
+- Midterm prototype of the core scenario: backend and Flutter app for one singles tournament with Swiss rounds, confirmed results and rating updates
+
+Next: sprint S1 (see `docs/project-management/effort-estimate-and-sprint-plan.md`).
 
 ## PA2 Deliverables
 
@@ -94,6 +96,7 @@ Next: the midterm prototype of the core scenario, then sprint S1 (see `docs/proj
 | Verification and evaluation plan | [`docs/testing/verification-and-evaluation-plan.md`](<docs/testing/verification-and-evaluation-plan.md>) |
 | Project plan | [`docs/project-management/effort-estimate-and-sprint-plan.md`](<docs/project-management/effort-estimate-and-sprint-plan.md>) |
 | Risk register | [`docs/project-management/project-risks-and-dependencies.md`](<docs/project-management/project-risks-and-dependencies.md>) |
+| Progress metrics | [`docs/project-management/progress-metrics.md`](<docs/project-management/progress-metrics.md>) |
 | Supervisor feedback | [`docs/project-management/feedback-record.md`](<docs/project-management/feedback-record.md>) |
 | Backlog | YouTrack issues ATC-57 to ATC-70 (link below) |
 | AI use | [`docs/ai-use-statement.md`](<docs/ai-use-statement.md>), [`docs/ai-log.md`](<docs/ai-log.md>) |
@@ -152,7 +155,11 @@ the corresponding YouTrack issue IDs (ATC-XX).
 
 ## Setup and Testing
 
-The rating module is the first part that can be run. It needs **Python 3.12**; the pinned packages may not install on newer versions.
+The prototype runs one singles tournament from start to finish. It has no sign-in yet: the player is chosen from a list, so do not put it on a public server.
+
+### 1. Backend
+
+It needs **Python 3.12**; the pinned packages may not install on newer versions.
 
 ```
 git clone https://github.com/Bimbiz/tennis-community-platform.git
@@ -160,13 +167,39 @@ cd tennis-community-platform
 python -m venv .venv
 ```
 
-Activate the environment with `.venv\Scripts\Activate.ps1` (Windows PowerShell) or `source .venv/bin/activate` (macOS, Linux). Then:
+Activate the environment with `.venv\Scripts\Activate.ps1` (Windows PowerShell), `source .venv/Scripts/activate` (Git Bash) or `source .venv/bin/activate` (macOS, Linux). Then install the packages and run the tests:
 
 ```
 pip install -r src/backend/requirements.txt
 python -m pytest -v
 ```
 
-All 13 tests should pass. They use SQLite in memory, so no database server is needed. The same tests run in GitHub Actions on every pull request.
+The tests use SQLite in memory. Two concurrency tests need PostgreSQL and are skipped without it; in GitHub Actions they run on every pull request.
 
-Setup of the backend server and the mobile app will be added with the midterm prototype.
+Start the server (the data is kept in a local SQLite file):
+
+```
+cd src/backend
+uvicorn app.main:app --reload
+```
+
+In a second terminal, from the root of the repository, load the demo tournament with 8 generated players:
+
+```
+python scripts/demo_seed.py
+```
+
+The API description is at <http://localhost:8000/docs>. `docker-compose.yml` starts the same backend with PostgreSQL, but this way is not tested yet.
+
+### 2. Mobile app
+
+It needs the Flutter SDK. With the backend running:
+
+```
+cd src/mobile
+flutter create --project-name tennis_app --org kz.atc --platforms=android,web .
+flutter pub get
+flutter run
+```
+
+`flutter create` is needed only the first time: it adds the platform folders and does not overwrite our files. The app finds the backend by itself on the Android emulator and in the browser; for a real phone see [`src/mobile/README.md`](src/mobile/README.md). Tests: `flutter analyze` and `flutter test`.

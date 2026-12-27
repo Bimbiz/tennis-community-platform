@@ -12,9 +12,9 @@ For each risk we gave two scores from 1 to 3:
 
 | Score | Probability | Impact |
 |---|---|---|
-| 1 – Low | Probably won't happen | Small delay, easy to fix |
-| 2 – Medium | Could happen | We lose about a week or one feature gets weaker |
-| 3 – High | Very likely to happen | A core feature, the demo or the deadline is in danger |
+| 1 - Low | Probably won't happen | Small delay, easy to fix |
+| 2 - Medium | Could happen | We lose about a week or one feature gets weaker |
+| 3 - High | Very likely to happen | A core feature, the demo or the deadline is in danger |
 
 The risk score is probability × impact, so it goes from 1 to 9. We treat a score of 6 or more as a **major** risk. For major risks we also wrote a backup plan, in case the risk happens even after our mitigation.
 
@@ -27,7 +27,7 @@ Each risk has a person responsible for it. Timur works on the mobile app (Flutte
 | 1 | The mobile app and the backend don't match on the API | Technical / integration | 2 | 3 | **6** | Both |
 | 2 | The rating algorithm gives strange results | Technical | 2 | 3 | **6** | Arlan |
 | 3 | Swiss-style pairings and automatic doubles pairs are harder than we expect | Technical | 2 | 3 | **6** | Arlan |
-| 4 | Result confirmation and rating updates go wrong | Technical | 2 | 2 | 4 | Arlan |
+| 4 | Result confirmation and rating updates go wrong | Technical | 1 | 2 | 2 | Arlan |
 | 5 | Setting up push notifications and the app stores takes a long time | Integration / external | 2 | 2 | 4 | Timur |
 | 6 | Some technology decisions are still open, which may cause rework | Technical | 2 | 2 | 4 | Both |
 | 7 | We don't have real match data to test the rating and matchmaking | Data access | 3 | 2 | **6** | Arlan |
@@ -43,6 +43,7 @@ Each risk has a person responsible for it. Timur works on the mobile app (Flutte
 | 17 | Hosting in Kazakhstan costs more than planned | Financial | 2 | 2 | 4 | Arlan |
 | 18 | We have to pay for the app store accounts | Financial | 2 | 1 | 2 | Timur |
 | 19 | A free service becomes paid, or the exchange rate rises | Financial | 2 | 1 | 2 | Both |
+| 20 | The prototype without sign-in is put on a public server, so anyone can act as any player | Security | 1 | 3 | 3 | Both |
 
 Risk 14 was added on 23 October 2026, after a minor fixes before supervisor's review of the project documents.
 
@@ -51,10 +52,23 @@ Risk matrix (numbers are risk IDs):
 | Probability \ Impact | Low (1) | Medium (2) | High (3) |
 |---|---|---|---|
 | **High (3)** | | 7 | 10 |
-| **Medium (2)** | 18, 19 | 4, 5, 6, 9, 12, 17 | 1, 2, 3, 8, 11, 14, 15, 16 |
-| **Low (1)** | | | 13 |
+| **Medium (2)** | 18, 19 | 5, 6, 9, 12, 17 | 1, 2, 3, 8, 11, 14, 15, 16 |
+| **Low (1)** | | 4 | 13, 20 |
 
 We think the biggest risk is the scope (risk 10). Most of the other major risks are connected to the parts that make our app different from a normal tournament app: the rating, the pairings and the data we need to test them.
+
+## Update for the midterm review, 27 December 2026
+
+| Risk | Before | Now | Why |
+|---|---|---|---|
+| 1. The app and the backend don't match | 35% | 25% | The app works with the real backend in the full scenario. It stays open, because the Dart client is still written by hand |
+| 3. Pairings are harder than we expect | 40% | 30% | Swiss rounds for even and odd numbers of players pass the tests. Automatic doubles pairs are not started |
+| 4. Confirmation and rating updates go wrong | 25% | 15% | Tests with two simultaneous confirmations pass on PostgreSQL |
+| 15. Work stops between deadlines | 50% | 50% | It already happened once. The first real check is sprint S1 |
+| 16. AI-drafted code that its owner cannot explain | 35% | 45% | The prototype was written quickly and mostly drafted with AI, so there is more code to study before the defence |
+| 20. The prototype without sign-in is made public | new | 15% | The acting player is taken from a request header, which is acceptable only on our own computers |
+
+The other risks did not change. The expected loss changed from 122 to 121 hours: the technical risks became smaller, and the risk of not understanding our own code became larger.
 
 ## Quantitative assessment
 
@@ -64,10 +78,10 @@ For every risk we also estimated the probability in percent and the cost if it h
 
 | No. | Probability | Impact (h) | Expected (h) | Impact (tenge) | Expected (tenge) | Owner | Response | When |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 35% | 16 | 5.6 | - | - | Arlan | Mitigate: generated API client, review of every API change | E2, sprints S1 and S2 |
+| 1 | 25% | 16 | 4.0 | - | - | Arlan | Mitigate: generated API client, review of every API change | E2, sprints S1 and S2 |
 | 2 | 30% | 20 | 6.0 | - | - | Arlan | Mitigate: proof of concept (ATC-44), simulation; fallback Elo | E13, E15 |
-| 3 | 40% | 20 | 8.0 | - | - | Arlan | Mitigate: test cases for 7, 8, 9 and 12 players; fallback: organizer edits the pairs | E9, E14 |
-| 4 | 25% | 12 | 3.0 | - | - | Arlan | Mitigate: one transaction, row locks, tests AT-30 and AT-N13 | E10, E13 |
+| 3 | 30% | 20 | 6.0 | - | - | Arlan | Mitigate: test cases for 7, 8, 9 and 12 players; fallback: organizer edits the pairs | E9, E14 |
+| 4 | 15% | 12 | 1.8 | - | - | Arlan | Mitigate: one transaction, row locks, tests AT-30 and AT-N13 | E10, E13 |
 | 5 | 35% | 10 | 3.5 | - | - | Timur | Avoid: install the APK directly, no push in the first version | E21 |
 | 6 | 30% | 14 | 4.2 | - | - | Both | Mitigate: ADRs with a deadline for every open decision | E4, sprint S1 |
 | 7 | 60% | 15 | 9.0 | - | - | Arlan | Mitigate: public match archives (verification plan, section 4) and simulated data | E15, E20 |
@@ -79,15 +93,16 @@ For every risk we also estimated the probability in percent and the cost if it h
 | 13 | 5% | 16 | 0.8 | - | - | Both | Mitigate: push every working day, automatic backup for real data | every working day |
 | 14 | 30% | 12 | 3.6 | - | - | Arlan | Mitigate: confirmation by the opponent, audit trail, test with fake results | E10, E15 |
 | 15 | 50% | 25 | 12.5 | - | - | Both | Mitigate: all issues of a sprint are created before it starts; a short call every week | sprint S1 and later |
-| 16 | 35% | 15 | 5.2 | - | - | Both | Mitigate: the owner reads, runs and changes the code before merging and explains it to the other member | before each merge |
+| 16 | 45% | 15 | 6.8 | - | - | Both | Mitigate: the owner reads, runs and changes the code before merging and explains it to the other member | before each merge |
 | 17 | 40% | 6 | 2.4 | 51,000 | 20,400 | Arlan | Mitigate: compare three providers, monthly payment, rent only for the pilot | E21, before milestone 5 |
 | 18 | 30% | 3 | 0.9 | 57,000 | 17,100 | Timur | Accept: show the app as an APK and on a simulator; pay only if testers need the stores | decision before milestone 5 |
 | 19 | 25% | 4 | 1.0 | 20,000 | 5,000 | Both | Accept: use free plans, keep a small reserve | check at each milestone |
-| **Total** | | | **122** | | **42,500** | | | |
+| 20 | 15% | 16 | 2.4 | - | - | Both | Avoid: the prototype runs only on our own computers with generated players until sign-in is ready | ATC-64, sprint S2 |
+| **Total** | | | **121** | | **42,500** | | | |
 
 **What this means for the plan.**
 
-- The expected loss is about 122 hours, or 29% of the 415 hours in the plan. We have about 380 to 480 hours in total until June, so there is no room for all risks. This is why the order of cuts in the sprint plan is part of the plan and not only an emergency measure.
+- The expected loss is about 121 hours, or 29% of the 415 hours in the plan. We have about 380 to 480 hours in total until June, so there is no room for all risks. This is why the order of cuts in the sprint plan is part of the plan and not only an emergency measure.
 - The five largest expected losses are the scope (risk 10), the pause between deadlines (15), one developer per part (11), the lack of match data (7) and the thesis (12). Three of them are about time and only one is technical.
 - The money at risk is small. A reserve of about 43,000 tenge covers the expected cost; in the worst case, if all three financial risks happen, we need about 128,000 tenge on top of the hosting budget.
 
@@ -115,7 +130,7 @@ We work in parallel: Timur builds the app and Arlan builds the backend. If one o
 
 We chose Glicko-2, but some details are not decided yet: how long a rating period is, what the starting rating is, how to count a doubles team, and how the internal rating turns into the NTRP-style level that players see. When a player has only a few matches, the rating can jump a lot. If the numbers look wrong, players won't trust them, and it will be hard to defend the main feature of the project.
 
-**Mitigation:** the rating is a separate module with its own unit tests. One of the tests repeats the example from Glickman's Glicko-2 paper, where a player rated 1500 ends up at about 1464 after one win and two losses [1]. We plan to process each confirmed match as its own rating period and to increase the rating deviation with the time since a player's last match. Glickman writes that Glicko-2 works best with an average of at least 10–15 games per player in a rating period [1], so we will check this choice in the simulation. We will simulate seasons with made-up players whose real strength we know, and check that the ratings put them in the right order (this is connected to risk 7). Players with an uncertain rating are shown as "provisional".
+**Mitigation:** the rating is a separate module with its own unit tests. One of the tests repeats the example from Glickman's Glicko-2 paper, where a player rated 1500 ends up at about 1464 after one win and two losses [1]. We plan to process each confirmed match as its own rating period and to increase the rating deviation with the time since a player's last match. Glickman writes that Glicko-2 works best with an average of at least 10-15 games per player in a rating period [1], so we will check this choice in the simulation. We will simulate seasons with made-up players whose real strength we know, and check that the ratings put them in the right order (this is connected to risk 7). Players with an uncertain rating are shown as "provisional".
 
 **If it happens anyway:** we switch to normal Elo. It is easier to explain and tune, and we implement it anyway as the comparison baseline. Because the rating is a separate module, the other parts of the system don't need to change.
 
