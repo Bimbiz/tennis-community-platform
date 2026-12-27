@@ -99,7 +99,7 @@ CV = EV - AC, where AC is the actual cost in hours.
 | Member | EV | AC | CV |
 |---|---|---|---|
 | Timur | 27 h | about 20 to 40 h | from +7 to -13 h |
-| Arlan | 9 h | about 16 h | about -7 h |
+| Arlan | 9 h | about 14 h | about -5 h |
 
 The hours were not logged for each issue, so each member estimated his total from memory on 27 December. Arlan's tasks took more time than planned. Timur's range is too wide for a strong conclusion. From sprint S1 hours are logged for every issue. The hours are the time of the team members. Code and documents drafted with an AI assistant take fewer hours to produce, so the owner also counts the time spent on checking, testing and understanding them. AI use is described in `docs/ai-use-statement.md`.
 
