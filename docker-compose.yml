@@ -1,0 +1,30 @@
+# Local development: backend + PostgreSQL.  Start with:  docker compose up --build
+# API docs: http://localhost:8000/docs
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: tennis
+      POSTGRES_PASSWORD: tennis        # local development only, not a real secret
+      POSTGRES_DB: tennis
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tennis"]
+      interval: 3s
+      retries: 10
+
+  backend:
+    build: ./src/backend
+    environment:
+      DATABASE_URL: postgresql+psycopg://tennis:tennis@db:5432/tennis
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
