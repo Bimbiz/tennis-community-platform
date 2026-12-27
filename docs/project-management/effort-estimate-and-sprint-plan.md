@@ -81,4 +81,4 @@ S1 and S2 are over capacity by 1 to 8 hours per person. The planned hours of S1 
 
 ## 7. Responsibilities
 
-Arlan owns the backend (E1, E7 to E10, E13, E14). Timur owns the mobile app, the prototype and the test infrastructure (E3, E5, E11, E12, E16, E18, E19). Shared tasks (E2, E4, E6, E15, E17, E20 to E22) have both owners; one of them is named as the YouTrack assignee and the other reviews. Every pull request is reviewed by the other member before merging.
+Arlan owns the backend (E1, E7 to E10, E13, E14). Timur owns the mobile app, the prototype and the test infrastructure (E3, E5, E11, E12, E16, E18, E19). Shared tasks (E2, E4, E6, E15, E17, E20 to E22) have both owners; in YouTrack an issue without an assignee means that both members work on it. Every pull request is reviewed by the other member before merging.

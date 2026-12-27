@@ -1,6 +1,6 @@
 # AI Prompt Log
 
-Key prompts used during the project, as required by the Capstone rules. (Add new entries at the bottom)
+Key prompts used during the project, as required by the Capstone rules. The log shows selected prompts and not every message. (Add new entries at the bottom)
 
 Prompts were written in Russian; the log gives English translations of their key part.
 
@@ -19,5 +19,9 @@ Prompts were written in Russian; the log gives English translations of their key
 | 2026-12-26 | Claude | Timur | "0004 stays Proposed, we may change it later; 0005 Proposed; 0006 Accepted." | Decision records (ATC-45) | Statuses decided by the team; wording of the records adjusted |
 | 2026-12-26 | Claude | Timur | "Let's do 48." | Backlog (ATC-48) | Texts of 14 issues; created in YouTrack by Timur |
 | 2026-12-26 | Claude | Timur | "Go ahead." (after a proposal to draft the PA2 report) | PA2 report (ATC-50) | Draft of the report, README update, this log and the AI use statement; to be checked by Timur before submission |
+| 2026-12-25 to 27 | Claude | Timur | Request to draft the Flutter screens of the core scenario (several prompts, shortened) | Mobile app (ATC-53) | Draft of the screens, API client and tests; run and tested by Timur in Chrome and on the Android emulator |
+| 2026-12-25 to 27 | Claude | Timur | Request to draft the backend of the core scenario (several prompts, shortened) | Backend (ATC-52) | Draft of the API, Swiss pairing and tests, tested and committed by Timur by agreement with Arlan |
+| 2026-12-27 | Claude | Timur | "By the way, the code has no check for an impossible score." | Score validation | Rules added to the backend draft with tests; the gap was found by Timur during manual testing |
+| 2026-12-27 | Claude | Timur | YouTrack export attached, request for the metrics and the report (shortened) | Metrics and MTR report (ATC-54, ATC-55) | Script, chart, draft of the metrics, risk update and report |
 
 We could not reconstruct the prompts used earlier in the project (September to November 2026), as they were not recorded at the time. From December 2026 we record key prompts in this log. If we find earlier prompts related to this project, we will add them here. How AI tools were used in that period is described in [`ai-use-statement.md`](ai-use-statement.md).
